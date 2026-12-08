@@ -35,7 +35,7 @@ button[aria-pressed=true]{background:var(--acc);color:#14161c;border-color:var(-
 /* mode */
 #sMode{display:grid;place-items:center;align-content:center;gap:18px}
 #sMode h2,#sSel h2{margin:0;font-size:clamp(26px,4vw,40px);font-weight:600;text-align:center;text-shadow:0 4px 20px rgba(0,0,0,.5)}
-.modes{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:16px}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,260px));gap:16px}
 .mode{min-height:190px;border-radius:18px;text-align:left;padding:20px;display:grid;align-content:end;gap:6px}
 .mode b{font-size:44px;line-height:1}.mode span{font-size:14px;opacity:.85}
 .diff{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center}.diff em{font-style:normal;opacity:.75;margin-right:4px}
@@ -58,6 +58,41 @@ button[aria-pressed=true]{background:var(--acc);color:#14161c;border-color:var(-
 #resT{font-size:clamp(64px,13vw,150px);font-weight:600;line-height:.9;text-shadow:0 8px 40px rgba(0,0,0,.6);pointer-events:none!important}
 #resS{font-size:20px;opacity:.85;pointer-events:none!important}
 .btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+/* online */
+#sOnline,#sHelp{display:grid;place-items:center;align-content:center;gap:16px;background:linear-gradient(rgba(5,6,12,.35),rgba(5,6,12,.7))}
+#sOnline h2,#sHelp h2{margin:0;font-size:clamp(26px,4vw,40px);font-weight:600;text-align:center}
+.onl{display:grid;grid-template-columns:repeat(2,minmax(0,320px));gap:16px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:12px;align-content:start;backdrop-filter:blur(8px)}
+.card h3{margin:0;font-size:24px}.card p{margin:0;opacity:.75;font-size:13.5px}.seg{display:flex;gap:8px;flex-wrap:wrap}
+#codeI{font:600 26px "Chakra Petch",monospace;letter-spacing:.3em;text-transform:uppercase;text-align:center;background:rgba(0,0,0,.35);color:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;min-height:52px;width:100%}
+#netS{min-height:24px;font-size:15px;text-align:center;pointer-events:none!important}#netS b{color:var(--acc);font-size:30px;letter-spacing:.2em;display:block}
+#selNet{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 70px);font-size:14px;opacity:.9;pointer-events:none!important}
+@media(max-width:700px){.onl{grid-template-columns:1fr}}
+/* help */
+.help{width:min(980px,94vw);max-height:68vh;overflow:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;pointer-events:auto}
+.help section{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:14px 16px;backdrop-filter:blur(8px)}
+.help h3{margin:0 0 8px;font-size:16px;color:var(--acc)}
+.help dl{display:grid;grid-template-columns:auto 1fr;gap:7px 12px;margin:0;font-size:14px;align-items:center}.help dd{margin:0;opacity:.9}
+.help dt{display:flex;gap:4px;flex-wrap:wrap}
+kbd{font:600 12px "Chakra Petch",monospace;min-width:24px;padding:3px 7px;border-radius:6px;background:#eef0f6;color:#14161c;box-shadow:0 2px 0 #8a90a6;text-align:center}
+kbd.t{background:rgba(255,255,255,.12);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.5);border-radius:999px}
+.help p{margin:6px 0 0;font-size:13px;opacity:.85;line-height:1.5}
+.htabs{display:flex;gap:8px}
+/* cockpit */
+#cock{position:fixed;inset:0;pointer-events:none}
+#cock .fr{position:absolute;inset:0;background:
+ linear-gradient(160deg,#0c0f18 0 9%,transparent 9.2%) left top/50% 100% no-repeat,
+ linear-gradient(200deg,#0c0f18 0 9%,transparent 9.2%) right top/50% 100% no-repeat,
+ linear-gradient(20deg,#0c0f18 0 13%,transparent 13.2%) left bottom/50% 100% no-repeat,
+ linear-gradient(-20deg,#0c0f18 0 13%,transparent 13.2%) right bottom/50% 100% no-repeat;opacity:.92}
+#cock .gl{position:absolute;inset:0;box-shadow:inset 0 0 120px rgba(255,210,26,.12),inset 0 0 0 2px rgba(255,210,26,.25);background:repeating-linear-gradient(transparent 0 3px,rgba(255,255,255,.025) 3px 4px)}
+#cock .cr{position:absolute;left:50%;top:50%;width:34px;height:34px;transform:translate(-50%,-50%);border:2px solid rgba(255,210,26,.7);border-radius:50%}
+#cock .cr::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;background:#ffd21a;border-radius:50%}
+#cock .rd{position:absolute;left:50%;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 96px);transform:translateX(-50%);font-size:12px;letter-spacing:.2em;color:#ffd21a;opacity:.8}
+#ret{position:fixed;width:70px;height:70px;transform:translate(-50%,-50%);pointer-events:none;border:2px solid #ff4d4d;border-radius:4px;clip-path:polygon(0 0,30% 0,30% 6%,6% 6%,6% 30%,0 30%,0 70%,6% 70%,6% 94%,30% 94%,30% 100%,70% 100%,70% 94%,94% 94%,94% 70%,100% 70%,100% 30%,94% 30%,94% 6%,70% 6%,70% 0,100% 0,100% 100%,0 100%)}
+#ret span{position:absolute;left:100%;top:0;margin-left:6px;font-size:12px;color:#ff8a7a;white-space:nowrap;font-weight:600}
+#viewB{position:fixed;left:calc(50% + 70px);top:calc(max(10px,env(safe-area-inset-top)) + 62px);min-height:36px;padding:0 12px;font-size:13px}
+.touch #viewB{top:auto;bottom:max(10px,env(safe-area-inset-bottom))}
 /* HUD */
 .hud{position:fixed;left:0;right:0;top:0;display:grid;grid-template-columns:1fr auto 1fr;gap:12px;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));pointer-events:none}
 .team{display:grid;gap:5px;align-content:start}.team.b{justify-items:end}
@@ -94,7 +129,7 @@ button[aria-pressed=true]{background:var(--acc);color:#14161c;border-color:var(-
 .tb.big{width:84px;height:84px;font-size:15px}.tb.on{background:var(--acc);color:#14161c}
 .tb.ult{background:var(--acc);color:#14161c;display:none}.tb.ult.ready{display:grid}
 .touch .me{bottom:auto;top:calc(max(10px,env(safe-area-inset-top)) + 64px);width:min(300px,46vw)}.touch .hint{display:none}.touch #pauseB{top:auto;bottom:max(10px,env(safe-area-inset-bottom))}
-@media(max-width:700px){.bar{width:40vw;font-size:11.5px}.time{font-size:26px}.modes{grid-template-columns:1fr 1fr;gap:10px}.mode{min-height:140px;padding:14px}.mode b{font-size:32px}
+@media(max-width:700px){.bar{width:40vw;font-size:11.5px}.time{font-size:26px}.modes{grid-template-columns:1fr 1fr 1fr;gap:8px}.mode b{font-size:26px!important}.mode{min-height:140px;padding:14px}.mode b{font-size:32px}
  .info{width:auto;right:max(18px,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 72px);padding:12px 14px}.info h3{font-size:26px}.kit{display:none}
  #goB{left:max(18px,env(safe-area-inset-left));min-width:0}.arr{width:48px;height:48px;top:40%}.drag{display:none}}
 @media(max-height:500px){.info{bottom:max(12px,env(safe-area-inset-bottom));width:min(320px,40vw);right:auto}.kit{display:none}.info h3{font-size:24px}#goB{left:auto;min-width:200px}}
@@ -106,7 +141,7 @@ button[aria-pressed=true]{background:var(--acc);color:#14161c;border-color:var(-
 
 <section class="scr" id="sTitle">
  <div class="logo"><h1>AX <b>ARENA</b></h1><p>동물 모티프 복셀 메카 대전 · 1 vs 1 · 2 vs 2</p></div>
- <button class="pri" id="startB">시작</button>
+ <div class="btns"><button class="pri" id="startB">시작</button><button data-help style="min-height:56px">조작법</button></div>
 </section>
 
 <section class="scr" id="sMode" hidden>
@@ -115,8 +150,70 @@ button[aria-pressed=true]{background:var(--acc);color:#14161c;border-color:var(-
  <div class="modes">
   <button class="mode" data-mode="1"><b>1 VS 1</b><span>한 기체로 AI와 맞대결. 3판 2선승</span></button>
   <button class="mode" data-mode="2"><b>2 VS 2</b><span>AI 아군과 팀을 이뤄 AI 2기와 대결</span></button>
+  <button class="mode" id="onlineB"><b>ONLINE</b><span>방 코드로 친구와 실시간 대전</span></button>
  </div>
+ <button data-help>조작법 보기</button>
  <div class="diff"><em>AI 난이도</em><button data-diff="0" aria-pressed="false">쉬움</button><button data-diff="1" aria-pressed="true">보통</button><button data-diff="2" aria-pressed="false">어려움</button></div>
+</section>
+
+<section class="scr" id="sOnline" hidden>
+ <button class="back" data-go="mode">← 모드</button><span class="step">온라인 대전</span>
+ <h2>온라인 대전</h2>
+ <div class="onl">
+  <div class="card"><h3>방 만들기</h3><p>방을 만들고 코드를 친구에게 알려주세요.</p>
+   <div class="seg"><button data-nm="1" aria-pressed="true">1 VS 1</button><button data-nm="2" aria-pressed="false">2 VS 2 · AI 아군</button></div>
+   <button class="pri" id="hostB">방 만들기</button></div>
+  <div class="card"><h3>참가하기</h3><p>친구에게 받은 코드 5자리를 입력하세요.</p>
+   <input id="codeI" maxlength="5" placeholder="CODE" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="방 코드">
+   <button class="pri" id="joinB">참가</button></div>
+ </div>
+ <div id="netS" aria-live="polite"></div>
+</section>
+
+<section class="scr" id="sHelp" hidden>
+ <button class="back" id="helpBack">← 돌아가기</button>
+ <h2>조작법</h2>
+ <div class="htabs"><button data-ht="k" aria-pressed="true">키보드 · 마우스</button><button data-ht="t" aria-pressed="false">터치 (모바일)</button></div>
+ <div class="help" id="helpK">
+  <section><h3>이동</h3><dl>
+   <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>이동 (항상 타깃을 바라봄)</dd>
+   <dt><kbd>Shift</kbd> 탭</dt><dd>스텝 — 순간 회피, 짧은 무적</dd>
+   <dt><kbd>Shift</kbd> 길게</dt><dd>부스트 — 고속 활주, 게이지 소모</dd>
+   <dt><kbd>Space</kbd></dt><dd>점프 · 공중에서 한 번 더</dd></dl></section>
+  <section><h3>공격</h3><dl>
+   <dt><kbd>J</kbd> / 좌클릭</dt><dd>근접 — 연타로 3연격. 멀면 부스트 베기로 돌진</dd>
+   <dt><kbd>K</kbd> / 우클릭</dt><dd>사격 — 탄을 다 쓰면 자동 재장전</dd>
+   <dt><kbd>E</kbd></dt><dd>스킬 (기체마다 다름)</dd>
+   <dt><kbd>R</kbd></dt><dd>필살기 — 노란 게이지가 가득 찼을 때</dd></dl></section>
+  <section><h3>방어 · 기타</h3><dl>
+   <dt><kbd>Q</kbd> 누르는 동안</dt><dd>가드 — 정면 공격 피해 80% 감소</dd>
+   <dt><kbd>Tab</kbd></dt><dd>타깃 전환 (2대2)</dd>
+   <dt><kbd>F</kbd></dt><dd>아군 지시 전환 (2대2)</dd>
+   <dt><kbd>V</kbd></dt><dd>시점 전환: 3인칭 → 원거리 → 조종석 → 1인칭 → 액션캠</dd>
+   <dt><kbd>H</kbd></dt><dd>이 화면 열기/닫기</dd>
+   <dt><kbd>Esc</kbd></dt><dd>일시정지 (온라인 제외)</dd></dl></section>
+  <section><h3>알아두면 좋은 것</h3>
+   <p><b>파란 게이지</b>는 부스트·스텝·가드에 쓰여요. 다 쓰면 <b>오버히트</b>로 잠시 느려지고 부스트를 못 써요.</p>
+   <p>맞기 직전에 가드를 누르면 <b>저스트 가드</b> — 상대가 휘청이고 필살 게이지가 차요.</p>
+   <p>가드 중에 계속 맞으면 게이지가 바닥나며 <b>가드 브레이크</b>.</p>
+   <p>3판 2선승, 라운드당 90초. 시간이 끝나면 남은 체력 비율로 판정해요.</p></section>
+ </div>
+ <div class="help" id="helpT" hidden>
+  <section><h3>왼손</h3><dl><dt><kbd class="t">조이스틱</kbd></dt><dd>이동</dd></dl></section>
+  <section><h3>오른손</h3><dl>
+   <dt><kbd class="t">근접</kbd></dt><dd>근접 공격 · 연타로 3연격</dd>
+   <dt><kbd class="t">사격</kbd></dt><dd>사격</dd>
+   <dt><kbd class="t">부스트</kbd></dt><dd>탭 = 스텝 · 길게 = 부스트</dd>
+   <dt><kbd class="t">가드</kbd></dt><dd>누르는 동안 가드</dd>
+   <dt><kbd class="t">점프</kbd></dt><dd>점프 · 공중에서 한 번 더</dd>
+   <dt><kbd class="t">스킬</kbd></dt><dd>기체별 스킬</dd>
+   <dt><kbd class="t">필살</kbd></dt><dd>게이지가 차면 화면 가운데에 나타나요</dd></dl></section>
+  <section><h3>위쪽</h3><dl>
+   <dt><kbd class="t">타깃</kbd></dt><dd>타깃 전환 (2대2)</dd>
+   <dt><kbd class="t">지시</kbd></dt><dd>아군 지시 (2대2)</dd>
+   <dt><kbd class="t">시점</kbd></dt><dd>시점 전환</dd></dl>
+   <p>기체 선택 화면에서는 좌우로 밀어서 기체를 넘기고, 끌어서 돌려볼 수 있어요.</p></section>
+ </div>
 </section>
 
 <section class="scr" id="sSel" hidden>
@@ -128,6 +225,7 @@ button[aria-pressed=true]{background:var(--acc);color:#14161c;border-color:var(-
   <div class="st"><span>체력</span><i><u id="s0"></u></i><span>속도</span><i><u id="s1"></u></i><span>공격</span><i><u id="s2"></u></i></div>
   <div class="kit" id="iKit"></div></div>
  <span class="drag">드래그로 기체 회전 · ←/→ 기체 변경 · Enter 출격</span>
+ <span id="selNet"></span>
  <button class="pri" id="goB">이 기체로 출격</button>
 </section>
 
@@ -138,16 +236,17 @@ button[aria-pressed=true]{background:var(--acc);color:#14161c;border-color:var(-
 
 <section class="scr" id="sPause" hidden>
  <div id="resT2" style="font-size:56px;font-weight:600;pointer-events:none">일시정지</div>
- <div class="btns"><button class="pri" id="resumeB">계속</button><button data-go="sel">기체 선택</button><button data-go="title">타이틀</button></div>
+ <div class="btns"><button class="pri" id="resumeB">계속</button><button data-help>조작법</button><button data-go="sel">기체 선택</button><button data-go="title">타이틀</button></div>
 </section>
 
+<div id="cock" hidden><div class="gl"></div><div class="fr"></div><div class="cr"></div><div class="rd" id="cockT">AX SYSTEM · COMBAT MODE</div></div><div id="ret" hidden><span id="retD"></span></div>
 <div id="spd"></div><div id="flash"></div><div id="dmgL"></div><div id="combo"></div>
 <div class="hud" id="hud" hidden><div class="team a" id="ta"></div><div class="mid"><div class="time" id="tm">90</div><div class="pips" id="pp"></div></div><div class="team b" id="tb"></div></div>
-<button id="pauseB" hidden>일시정지</button>
+<button id="pauseB" hidden>일시정지</button><button id="viewB" hidden>시점: 3인칭</button>
 <div class="me" id="me" hidden>
  <div class="meta"><span id="nm">—</span><span id="am"></span></div>
  <div class="g en"><i id="en"></i></div><div class="g ul" id="ulw"><i id="ul"></i></div>
- <div class="meta"><span id="cmd"></span><span class="hint">Shift 탭 스텝 · 길게 부스트 · Q 가드 · E 스킬 · R 필살기</span></div>
+ <div class="meta"><span id="cmd"></span><span class="hint">V 시점 · H 조작법</span></div>
 </div>
 <div id="ban"></div>
 <div class="tc" id="tc">
@@ -161,8 +260,10 @@ button[aria-pressed=true]{background:var(--acc);color:#14161c;border-color:var(-
  <button class="tb ult" id="tult" data-k="ult" style="left:50%;bottom:64px;transform:translateX(-50%)">필살</button>
  <button class="tb" data-k="target" style="right:20px;top:120px;width:54px;height:54px">타깃</button>
  <button class="tb" data-k="cmd" style="right:82px;top:120px;width:54px;height:54px">지시</button>
+ <button class="tb" data-k="help" style="right:144px;top:120px;width:54px;height:54px">조작</button>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -378,6 +479,9 @@ ren.setPixelRatio(Math.min(devicePixelRatio,touch?1.5:2));
 ren.shadowMap.enabled=!touch;ren.shadowMap.type=THREE.PCFSoftShadowMap;ren.outputEncoding=THREE.sRGBEncoding;
 const cam=new THREE.PerspectiveCamera(50,1,1,2400);let baseFov=50;
 const box=new THREE.BoxGeometry(1,1,1),mtx=new THREE.Matrix4(),ZERO=new THREE.Matrix4().makeScale(0,0,0);
+const NET={on:false,host:false,conn:null,peer:null,ev:[],mute:0,mode:1,team:0,ready:false,oppReady:false,myPick:0,oppPick:0,ids:null,sendT:0};
+const MYT=()=>NET.on?NET.team:0,foeT=t=>t!==MYT();
+function rec(e){if(NET.on&&NET.host&&!NET.mute)NET.ev.push(e)}
 const YEL=new THREE.Color('#ffd21a'),RED=new THREE.Color('#ff4d4d'),WHITE=new THREE.Color('#ffffff');
 
 function instMesh(list,size,shadow){
@@ -452,8 +556,8 @@ pS.setColorAt(0,new THREE.Color());pG.setColorAt(0,new THREE.Color());pS.castSha
 arena.add(pS,pG);
 let parts=[];
 const spawn=o=>{if(parts.length<PM*1.6)parts.push(Object.assign({vx:0,vy:0,vz:0,s:.6,grav:0,glow:true,col:YEL,life:.3},o,{max:o.life||.3}))};
-function burst(x,y,z,n,sp,col,life,s){for(let i=0;i<n;i++){const a=Math.random()*6.283,b=Math.random()*2-1,r=Math.sqrt(1-b*b);spawn({x,y,z,vx:Math.cos(a)*r*sp,vy:b*sp,vz:Math.sin(a)*r*sp,col,life:life*(.6+Math.random()*.6),s:s||.7})}}
-function ring(x,z,rad,col,y=2){for(let i=0;i<48;i++){const a=i/48*6.283;spawn({x:x+Math.cos(a)*4,y,z:z+Math.sin(a)*4,vx:Math.cos(a)*rad*2.2,vy:4,vz:Math.sin(a)*rad*2.2,col,life:.45,s:1.3})}}
+function burst(x,y,z,n,sp,col,life,s){rec(['b',x,y,z,n,sp,'#'+col.getHexString(),life,s||0]);for(let i=0;i<n;i++){const a=Math.random()*6.283,b=Math.random()*2-1,r=Math.sqrt(1-b*b);spawn({x,y,z,vx:Math.cos(a)*r*sp,vy:b*sp,vz:Math.sin(a)*r*sp,col,life:life*(.6+Math.random()*.6),s:s||.7})}}
+function ring(x,z,rad,col,y=2){rec(['r',x,z,rad,'#'+col.getHexString(),y]);for(let i=0;i<48;i++){const a=i/48*6.283;spawn({x:x+Math.cos(a)*4,y,z:z+Math.sin(a)*4,vx:Math.cos(a)*rad*2.2,vy:4,vz:Math.sin(a)*rad*2.2,col,life:.45,s:1.3})}}
 const ADD={transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false};
 const beams=[0,1,2,3].map(()=>{const m=new THREE.Mesh(box,new THREE.MeshBasicMaterial({color:0xfff6c8,transparent:true,opacity:.95}));
  const g1=new THREE.Mesh(box,new THREE.MeshBasicMaterial(Object.assign({color:0xffd21a,opacity:.45},ADD)));g1.scale.set(2.2,2.2,1);
@@ -462,7 +566,7 @@ pG.material=new THREE.MeshBasicMaterial(Object.assign({},ADD,{fog:true}));
 const CYAN=new THREE.Color('#7fd8ff');
 const G_RING=new THREE.RingGeometry(.82,1,48),G_SPH=new THREE.SphereGeometry(1,16,12),G_ARC=new THREE.RingGeometry(.62,1,40,1,-1.35,2.7);
 let fxs=[],punch=0,combo=0,comboT=-9;
-function fxA(kind,o){let e=fxs.find(f=>!f.on&&f.kind===kind);
+function fxA(kind,o){rec(['f',kind,Object.assign({},o,{col:'#'+(o.col||YEL).getHexString()})]);let e=fxs.find(f=>!f.on&&f.kind===kind);
  if(!e){if(fxs.length>90)return;const m=new THREE.Mesh(kind==='ring'?G_RING:kind==='arc'?G_ARC:G_SPH,new THREE.MeshBasicMaterial(Object.assign({side:THREE.DoubleSide},ADD)));m.rotation.order='YXZ';m.visible=false;arena.add(m);e={kind,m};fxs.push(e)}
  Object.assign(e,{on:true,t:-(o.delay||0),bill:0,rx:0,ry:0,rz:0,a:1,spin:0},o);e.m.material.color.copy(o.col||YEL);e.m.rotation.set(e.rx,e.ry,e.rz)}
 function fxUpdate(dt){for(const e of fxs){if(!e.on)continue;e.t+=dt;if(e.t<0){e.m.visible=false;continue}const u=e.t/e.life;if(u>=1){e.on=false;e.m.visible=false;continue}
@@ -476,7 +580,7 @@ function dmgNum(hp,txt,big,col){if(screen!=='fight')return;pv.copy(hp).project(c
  el.style.left=((pv.x+1)/2*innerWidth+(Math.random()-.5)*40)+'px';el.style.top=((1-pv.y)/2*innerHeight)+'px';dmgL.appendChild(el);void el.offsetWidth;el.classList.add('go');dnPool.push(el)}
 function showCombo(){comboEl.innerHTML=combo+'<small>HIT</small>';comboEl.classList.remove('pop');void comboEl.offsetWidth;comboEl.classList.add('pop','on');clearTimeout(showCombo.h);showCombo.h=setTimeout(()=>comboEl.classList.remove('on'),1400)}
 function impact(hp,dmg,att,t){
- const big=dmg>=110,col=att.team?RED:YEL,now=performance.now()/1000;
+ const big=dmg>=110,col=foeT(att.team)?RED:YEL,now=performance.now()/1000;
  burst(hp.x,hp.y,hp.z,big?44:24,big?95:62,col,.3,big?1.2:.85);burst(hp.x,hp.y,hp.z,big?18:9,34,WHITE,.18,1.5);
  for(let i=0;i<(big?16:8);i++)spawn({x:hp.x,y:hp.y,z:hp.z,vx:(Math.random()-.5)*120,vy:20+Math.random()*70,vz:(Math.random()-.5)*120,grav:170,col:Math.random()<.5?WHITE:col,life:.55,s:.55});
  fxA('sph',{x:hp.x,y:hp.y,z:hp.z,s0:2,s1:big?17:10,life:big?.2:.13,col:WHITE});
@@ -484,10 +588,10 @@ function impact(hp,dmg,att,t){
  if(big){fxA('ring',{x:hp.x,y:hp.y,z:hp.z,s0:1,s1:24,life:.26,col:WHITE,bill:1,delay:.05});fxA('ring',{x:t.x,y:.7,z:t.z,s0:4,s1:44,life:.42,col,rx:-Math.PI/2})}
  hitStop=Math.max(hitStop,big?.16:dmg>=60?.1:.06);shake=Math.max(shake,big?1.7:.65);
  if(att.isP||t.isP){punch=Math.max(punch,big?1:.5);if(big)flashScreen(.28,'#fff')}
- dmgNum(hp,dmg,big,att.team?'#ff9a8a':big?'#ffd21a':'#fff');
+ dmgNum(hp,dmg,big,foeT(att.team)?'#ff9a8a':big?'#ffd21a':'#fff');
  if(att.isP){combo=(now-comboT<1.5?combo:0)+1;comboT=now;showCombo()}
 }
-function slashArc(m,step){const f=m.face,col=m.team?TRAILR:TRAILY,y=m.y+(step===2?24:21);
+function slashArc(m,step){const f=m.face,col=foeT(m.team)?TRAILR:TRAILY,y=m.y+(step===2?24:21);
  const o=step===2?{rx:0,ry:f-Math.PI/2,rz:.9}:{rx:-Math.PI/2+(step?-.35:.35),ry:f-Math.PI/2,rz:0};
  fxA('arc',Object.assign({x:m.x,y,z:m.z,s0:9,s1:21,life:.24,col},o));fxA('arc',Object.assign({x:m.x,y,z:m.z,s0:7,s1:17,life:.18,col:WHITE,a:.8},o))}
 
@@ -607,7 +711,7 @@ const allies=m=>mechs.filter(o=>o.team===m.team&&o!==m&&!o.ko);
 
 function makeMech(a,team,isP,slot){
  const rig=buildRig(a);
- const ringM=new THREE.Mesh(new THREE.RingGeometry(7.5,9,40),new THREE.MeshBasicMaterial({color:team?0xff4d4d:0xffd21a,transparent:true,opacity:.75,side:THREE.DoubleSide}));
+ const ringM=new THREE.Mesh(new THREE.RingGeometry(7.5,9,40),new THREE.MeshBasicMaterial({color:foeT(team)?0xff4d4d:0xffd21a,transparent:true,opacity:.75,side:THREE.DoubleSide}));
  ringM.rotation.x=-Math.PI/2;arena.add(rig.root,ringM);
  const[h,s,k]=RK[a.id];
  return {a,team,isP,slot,role:ROLE[a.id],rig,ringM,hpMax:1000+(h-3)*150,spd:50+s*9,boost:false,oh:0,land:0,boostAmt:0,enCD:0,airJ:0,atk:.8+k*.1,
@@ -638,7 +742,7 @@ function hit(att,t,dmg,o={}){
  dmg=Math.round(dmg*att.atk);t.hp-=dmg;
  att.gauge=Math.min(100,att.gauge+8);t.gauge=Math.min(100,t.gauge+5);
  const[fx,fz]=fwd(angTo(att,t)),kb=o.kb||14;t.kx+=fx*kb;t.kz+=fz*kb;
- t.flash=1;chip(t,hp,4+Math.floor(dmg/30));impact(hp,dmg,att,t);
+ t.flash=1;const cn=4+Math.floor(dmg/30);rec(['hit',hp.x,hp.y,hp.z,dmg,mechs.indexOf(att),mechs.indexOf(t),cn]);NET.mute++;try{chip(t,hp,cn);impact(hp,dmg,att,t)}finally{NET.mute--}
  if(t.hp<=0){t.hp=0;koMech(t)}
  return true;
 }
@@ -650,7 +754,8 @@ function chip(t,hp,n){
    q.gone=true;P.ms.setMatrixAt(i,ZERO);P.ms.instanceMatrix.needsUpdate=true;n--;
    spawn({x:wp.x,y:wp.y,z:wp.z,vx:(Math.random()-.5)*40,vy:20+Math.random()*30,vz:(Math.random()-.5)*40,glow:false,col:q.col,grav:110,life:2.2,s:VS*.93})}});
 }
-function koMech(t){
+function koMech(t){rec(['ko',mechs.indexOf(t)]);NET.mute++;try{koMech0(t)}finally{NET.mute--}}
+function koMech0(t){
  t.ko=true;t.act=null;t.boost=false;hitStop=Math.max(hitStop,.55);flashScreen(.75,'#fff4cf');punch=1.4;
  {const y=t.y+22;fxA('sph',{x:t.x,y,z:t.z,s0:4,s1:46,life:.45,col:WHITE});fxA('sph',{x:t.x,y,z:t.z,s0:6,s1:60,life:.7,col:YEL,a:.6,delay:.08});
   fxA('ring',{x:t.x,y,z:t.z,s0:5,s1:90,life:.55,col:WHITE,bill:1});for(const d of[0,.12,.26])fxA('ring',{x:t.x,y:.8,z:t.z,s0:6,s1:80+d*200,life:.7,col:d?YEL:WHITE,rx:-Math.PI/2,delay:d});
@@ -673,10 +778,10 @@ function doInput(m,dt){
  const wantB=!!m.inp.boost&&!m.act&&!m.inp.guard&&m.oh<=0&&m.en>0;
  if(wantB&&!m.boost){m.en-=5;burst(m.x,m.y+8,m.z,12,26,WHITE,.25)}
  m.boost=wantB;
- if(m.boost){m.en-=24*dt;m.enCD=.45;if(m.en<=0){m.en=0;m.boost=false;m.oh=1.6;burst(m.x,m.y+28,m.z,16,20,RED,.4);if(m.isP)banner('오버히트',.7)}}
+ if(m.boost){m.en-=24*dt;m.enCD=.45;if(m.en<=0){m.en=0;m.boost=false;m.oh=1.6;burst(m.x,m.y+28,m.z,16,20,RED,.4);if(m.isP)banner('오버히트',.7,true)}}
  const wantG=!!m.inp.guard&&!m.act&&m.dashT<=0&&m.en>0;
  if(wantG&&!m.guard)m.guardT=performance.now()/1000;m.guard=wantG;
- if(p.target&&m.isP){const es=enemies(m);if(es.length>1){const i=es.indexOf(m.target);m.target=es[(i+1)%es.length]}}
+ if(p.target&&(m.isP||m.remote)){const es=enemies(m);if(es.length>1){const i=es.indexOf(m.target);m.target=es[(i+1)%es.length]}}
  if(p.cmd&&m.isP&&mode===2)allyCmd=allyCmd==='focus'?'split':'focus';
  if(p.jump&&!m.act){if(m.y<=0)m.vy=m.boost?54:66;else if(!m.airJ&&m.en>=12&&m.oh<=0){m.vy=56;m.en-=12;m.enCD=.45;m.airJ=1;burst(m.x,m.y+6,m.z,14,24,WHITE,.25)}}
  if(p.dash&&m.en>=14&&m.oh<=0&&!m.act){m.en-=14;m.enCD=.45;let mx=m.inp.mx,mz=m.inp.mz;if(!mx&&!mz)mz=-1;
@@ -697,7 +802,8 @@ function doInput(m,dt){
 }
 function meleeHit(m,range,arc,dmg,o){for(const e of enemies(m)){if(!m.act||m.act.hitDone[e.slot])continue;
  if(dist(m,e)<range&&adiff(m.face,angTo(m,e))<arc&&Math.abs(e.y-m.y)<30){m.act.hitDone[e.slot]=1;hit(m,e,dmg,o)}}}
-function slashFx(m,y,col,dir){const[fx,fz]=fwd(m.face);for(let i=0;i<16;i++){const k=dir>0?i:15-i,a=m.face-1.1+k/15*2.2,[sx,sz]=fwd(a);
+function slashFx(m,y,col,dir){rec(['sl',mechs.indexOf(m),y,'#'+col.getHexString(),dir]);NET.mute++;try{slashFx0(m,y,col,dir)}finally{NET.mute--}}
+function slashFx0(m,y,col,dir){const[fx,fz]=fwd(m.face);for(let i=0;i<16;i++){const k=dir>0?i:15-i,a=m.face-1.1+k/15*2.2,[sx,sz]=fwd(a);
  spawn({x:m.x+sx*14,y:m.y+y+(k-8)*.5*(dir===2?0:1)+(dir===2?12-k*1.4:0),z:m.z+sz*14,vx:sx*8+fx*20,vy:0,vz:sz*8+fz*20,col,life:.12+i*.01,s:1.1})}}
 function runAct(m,dt){
  const a=m.act;if(!a)return;
@@ -757,7 +863,7 @@ function step(dt){
  if(state==='fight'){clock-=dt;if(clock<=0){clock=0;endRound(true)}}
  for(const m of mechs){
   if(m.ko)continue;pickTarget(m);
-  if((!m.isP||autoP)&&state==='fight')think(m,dt);
+  if(((!m.isP&&!m.remote)||(m.isP&&autoP))&&state==='fight')think(m,dt);
   if(state==='fight')doInput(m,dt);else{m.press={};m.guard=false}
   m.iframe-=dt;m.flash=Math.max(0,m.flash-dt*5);m.posing=Math.max(0,m.posing-dt);
   if(m.stun>0)m.stun-=dt;
@@ -788,15 +894,17 @@ function step(dt){
 }
 
 /* ================= flow & screens ================= */
-function banner(s,t){const b=$('ban');b.innerHTML=s;b.classList.add('on');clearTimeout(banner.h);banner.h=setTimeout(()=>b.classList.remove('on'),t*1000)}
-const SCR={title:'sTitle',mode:'sMode',sel:'sSel',res:'sRes',pause:'sPause'};
+function banner(s,t,local){if(!local)rec(['ban',s,t]);const b=$('ban');b.innerHTML=s;b.classList.add('on');clearTimeout(banner.h);banner.h=setTimeout(()=>b.classList.remove('on'),t*1000)}
+const SCR={title:'sTitle',mode:'sMode',sel:'sSel',res:'sRes',pause:'sPause',online:'sOnline',help:'sHelp'};
 function show(name){
  for(const k in SCR){const el=$(SCR[k]);if(k===name){el.hidden=false;requestAnimationFrame(()=>el.classList.add('on'))}else{el.classList.remove('on');el.hidden=true}}
- const fight=name==='fight';$('hud').hidden=!fight;$('me').hidden=!fight;$('pauseB').hidden=!fight;$('tc').classList.toggle('live',fight);
+ const fight=name==='fight';$('hud').hidden=!fight;$('me').hidden=!fight;$('pauseB').hidden=!fight||NET.on;$('viewB').hidden=!fight;$('tc').classList.toggle('live',fight);if(!fight){$('cock').hidden=true;$('ret').hidden=true}
 }
 function go(name){
+ if(NET.on&&name==='sel'){netSend({t:'tosel'});enterOnlineSel();return}
+ if(NET.peer&&(name==='title'||name==='mode'))netClose();
  if(name==='title'||name==='mode'){clearMatch();screen=name;show(name)}
- else if(name==='sel'){clearMatch();screen='sel';show('sel');selUpdate()}
+ else if(name==='sel'){clearMatch();screen='sel';show('sel');$('goB').textContent='이 기체로 출격';$('selNet').textContent='';selUpdate()}
 }
 function placeAll(){
  const A=mechs.filter(m=>!m.team),Bm=mechs.filter(m=>m.team);
@@ -810,27 +918,29 @@ function endRound(timeout){
  if(state!=='fight')return;
  const sc=t=>mechs.filter(m=>m.team===t).reduce((s,m)=>s+m.hp/m.hpMax,0);
  const w=sc(0)>=sc(1)?0:1;wins[w]++;state='ko';stT=0;banner(timeout?'시간 종료':'K.O.',1.2);
- setTimeout(()=>{if(state==='ko')banner(w===0?'라운드 승리':'라운드 패배',1)},1300);
+ setTimeout(()=>{if(state==='ko')banner(w===MYT()?'라운드 승리':'라운드 패배',1,true)},1300);
 }
 function clearMatch(){fxs.forEach(e=>{e.on=false;e.m.visible=false});for(const m of mechs)arena.remove(m.rig.root,m.ringM);mechs=[];player=null;state='menu';paused=false;parts=[];proj=[];beams.forEach(b=>b.visible=false)}
 let lastPicks=null;
 function newMatch(keep){
- clearMatch();
  let ids;
  if(keep&&lastPicks)ids=lastPicks;else{const pool=ANIMALS.map((a,i)=>i).filter(i=>i!==pickI).sort(()=>Math.random()-.5);ids=mode===2?[pickI,pool[0],pool[1],pool[2]]:[pickI,pool[0]]}
- lastPicks=ids;
- mechs=mode===2?[makeMech(ANIMALS[ids[0]],0,true,0),makeMech(ANIMALS[ids[1]],0,false,1),makeMech(ANIMALS[ids[2]],1,false,2),makeMech(ANIMALS[ids[3]],1,false,3)]
-  :[makeMech(ANIMALS[ids[0]],0,true,0),makeMech(ANIMALS[ids[1]],1,false,2)];
- player=mechs[0];wins=[0,0];round=1;allyCmd='focus';
+ lastPicks=ids;buildMatch(ids);
+}
+function buildMatch(ids){
+ clearMatch();const hs=!NET.on||NET.host,gs=NET.on&&!NET.host,mk=(i,team,isP,slot)=>makeMech(ANIMALS[ids[i]],team,isP,slot);
+ mechs=mode===2?[mk(0,0,hs,0),mk(1,0,false,1),mk(2,1,gs,2),mk(3,1,false,3)]:[mk(0,0,hs,0),mk(1,1,gs,2)];
+ if(NET.on&&NET.host)mechs[mode===2?2:1].remote=true;
+ player=mechs.find(m=>m.isP);wins=[0,0];round=1;allyCmd='focus';
  const bar=m=>`<div class="bar" id="b${m.slot}"><div class="t"><b>${m.a.ko}${m.isP?' (나)':''}</b><span>${m.a.code.split(' ')[0]}</span></div><div class="hp"><i></i></div></div>`;
- $('ta').innerHTML=mechs.filter(m=>!m.team).map(bar).join('');$('tb').innerHTML=mechs.filter(m=>m.team).map(bar).join('');
+ $('ta').innerHTML=mechs.filter(m=>m.team===MYT()).map(bar).join('');$('tb').innerHTML=mechs.filter(m=>m.team!==MYT()).map(bar).join('');
  $('nm').textContent=player.a.code+' · '+player.a.ko;
  screen='fight';show('none');placeAll();
  vsOrder=mechs.slice();state='vs';stT=0;
 }
 function endMatch(){
- state='over';screen='res';const won=wins[0]>wins[1];
- $('resT').textContent=won?'승리':'패배';$('resT').style.color=won?'#ffd21a':'#fff';$('resS').textContent=wins[0]+' : '+wins[1]+' · '+player.a.code+' '+player.a.ko;
+ state='over';screen='res';const me=MYT(),won=wins[me]>wins[1-me];
+ $('resT').textContent=won?'승리':'패배';$('resT').style.color=won?'#ffd21a':'#fff';$('resS').textContent=wins[me]+' : '+wins[1-me]+' · '+player.a.code+' '+player.a.ko+(NET.on?' · 온라인':'');
  show('res');
 }
 function setPause(on){if(screen!=='fight'&&screen!=='pause')return;paused=on;screen=on?'pause':'fight';show(on?'pause':'fight')}
@@ -840,13 +950,17 @@ const keys={};
 const KMAP={KeyJ:'melee',KeyK:'ranged',ShiftLeft:'dash',ShiftRight:'dash',Space:'jump',KeyE:'skill',KeyR:'ult',Tab:'target',KeyF:'cmd'};
 let shiftT=0,guardHold=false;
 addEventListener('keydown',e=>{
+ if(e.target&&e.target.tagName==='INPUT')return;
+ if(e.code==='KeyH'&&['title','mode','sel','fight','pause','help','online'].includes(screen)){openHelp();return}
+ if(screen==='help'){if(e.code==='Escape')closeHelp();return}
+ if(screen==='fight'&&e.code==='KeyV'&&!e.repeat){setView(view+1);return}
  if(screen==='title'&&(e.code==='Enter'||e.code==='Space')){go('mode');return}
- if(screen==='sel'){if(e.code==='ArrowRight'||e.code==='KeyD')selMove(1);if(e.code==='ArrowLeft'||e.code==='KeyA')selMove(-1);if(e.code==='Enter')newMatch();if(e.code==='Escape')go('mode');return}
- if(e.code==='Escape'&&(screen==='fight'||screen==='pause')){setPause(!paused);return}
+ if(screen==='sel'){if(e.code==='ArrowRight'||e.code==='KeyD')selMove(1);if(e.code==='ArrowLeft'||e.code==='KeyA')selMove(-1);if(e.code==='Enter')$('goB').click();if(e.code==='Escape')go('mode');return}
+ if(e.code==='Escape'&&(screen==='fight'||screen==='pause')){if(!NET.on)setPause(!paused);return}
  if(screen!=='fight')return;
  keys[e.code]=1;if((e.code==='ShiftLeft'||e.code==='ShiftRight')&&!e.repeat)shiftT=performance.now();if(KMAP[e.code]&&!e.repeat&&player)player.press[KMAP[e.code]]=1;if(['Tab','Space'].includes(e.code))e.preventDefault()});
 addEventListener('keyup',e=>{keys[e.code]=0});
-addEventListener('blur',()=>{for(const k in keys)keys[k]=0;if(screen==='fight'&&state!=='vs')setPause(true)});
+addEventListener('blur',()=>{for(const k in keys)keys[k]=0;if(screen==='fight'&&state!=='vs'&&!NET.on)setPause(true)});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('mousedown',e=>{if(!player||screen!=='fight'||touch)return;if(e.button===0)player.press.melee=1;if(e.button===2)player.press.ranged=1});
 let joy={id:null,x:0,y:0};const jo=$('joy'),kn=$('knob');
@@ -858,7 +972,7 @@ function jmove(e){const r=jo.getBoundingClientRect(),dx=e.clientX-(r.left+r.widt
  joy.x=dx*k;joy.y=-dy*k;kn.style.transform=`translate(${joy.x*45}px,${-joy.y*45}px)`}
 let dashHold={};
 for(const b of document.querySelectorAll('.tb')){const k=b.dataset.k;
- b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);b.classList.add('on');if(!player)return;
+ b.addEventListener('pointerdown',e=>{e.preventDefault();if(k==='help'){openHelp();return}b.setPointerCapture(e.pointerId);b.classList.add('on');if(!player)return;
   if(k==='dash'){dashHold={t:performance.now(),on:true};player.press.dash=1}else if(k==='guard')guardHold=true;else player.press[k]=1;try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}});
  const up=()=>{b.classList.remove('on');if(k==='dash')dashHold={};if(k==='guard')guardHold=false};
  b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);
@@ -875,8 +989,92 @@ $('startB').addEventListener('click',()=>{try{if(touch&&document.documentElement
 for(const b of document.querySelectorAll('[data-go]'))b.addEventListener('click',()=>go(b.dataset.go));
 for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{mode=+b.dataset.mode;go('sel')});
 for(const b of document.querySelectorAll('[data-diff]'))b.addEventListener('click',()=>{diff=+b.dataset.diff;document.querySelectorAll('[data-diff]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-$('againB').addEventListener('click',()=>newMatch(true));
-$('goB').addEventListener('click',()=>newMatch());
+$('againB').addEventListener('click',()=>{if(!NET.on)return newMatch(true);if(NET.host)restartOnline();else{netSend({t:'again'});$('resS').textContent='호스트에게 재대전을 요청했어요…'}});
+$('goB').addEventListener('click',()=>{if(!NET.on)return newMatch();NET.ready=true;NET.myPick=pickI;netSend({t:'ready',pick:pickI});$('selNet').textContent=NET.oppReady?'시작합니다…':'상대가 고르는 중…';if(NET.host&&NET.oppReady)startOnline()});
+/* ---- help ---- */
+let helpFrom='title';
+function openHelp(){if(screen==='help')return closeHelp();helpFrom=screen;if(screen==='fight'&&!NET.on)paused=true;screen='help';show('help')}
+function closeHelp(){const f=helpFrom;if(f==='fight'){paused=false;screen='fight';show('fight')}else{screen=f;show(f);if(f==='sel')selUpdate()}}
+document.querySelectorAll('[data-help]').forEach(b=>b.addEventListener('click',openHelp));$('helpBack').addEventListener('click',closeHelp);
+const htab=k=>{$('helpK').hidden=k!=='k';$('helpT').hidden=k!=='t';document.querySelectorAll('[data-ht]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.ht===k))};
+document.querySelectorAll('[data-ht]').forEach(b=>b.addEventListener('click',()=>htab(b.dataset.ht)));if(touch)htab('t');
+/* ---- views ---- */
+const VIEWS=['3인칭','원거리','조종석','1인칭','액션캠'];let view=0;
+function setView(v){view=(v+VIEWS.length)%VIEWS.length;$('viewB').textContent='시점: '+VIEWS[view];banner('시점 · '+VIEWS[view],.6,true)}
+$('viewB').addEventListener('click',()=>setView(view+1));
+/* ---- online ---- */
+let netMode=1;
+const netStatus=h=>{$('netS').innerHTML=h};
+function netSend(d){try{if(NET.conn&&NET.conn.open)NET.conn.send(d)}catch(_){}}
+function netClose(){const c=NET.conn,p=NET.peer;Object.assign(NET,{on:false,host:false,conn:null,peer:null,ev:[],ready:false,oppReady:false});try{c&&c.close()}catch(_){}try{p&&p.destroy()}catch(_){}}
+function netLost(){if(!NET.on)return;netClose();go('title');banner('상대와 연결이 끊겼어요',2.2,true)}
+function netOpen(host,code){
+ if(!window.Peer){netStatus('온라인 모듈을 불러오지 못했어요. 인터넷 연결을 확인하세요.');return}
+ netClose();NET.host=host;const id='axarena-'+code;
+ const peer=NET.peer=host?new Peer(id):new Peer();
+ peer.on('error',e=>{const m={'unavailable-id':'이미 쓰이는 코드예요. 다시 만들어 주세요.','peer-unavailable':'그 코드의 방을 찾지 못했어요.','network':'네트워크 오류가 났어요.','server-error':'연결 서버 오류예요. 잠시 후 다시 시도하세요.'}[e.type]||('연결 오류: '+e.type);netStatus(m);if(NET.on)netLost()});
+ if(host){netStatus('방을 만드는 중…');peer.on('open',()=>netStatus('방 코드<b>'+code+'</b>친구가 이 코드로 참가하길 기다리는 중…'));peer.on('connection',c=>{if(NET.conn){c.close();return}bind(c)})}
+ else{netStatus('방을 찾는 중…');peer.on('open',()=>bind(peer.connect(id,{reliable:true,serialization:'json'})))}
+ function bind(c){NET.conn=c;c.on('open',()=>{NET.on=true;NET.team=NET.host?0:1;netStatus('연결됐어요!');if(NET.host){mode=NET.mode;netSend({t:'hello',mode:NET.mode});enterOnlineSel()}});
+  c.on('data',onNet);c.on('close',netLost);c.on('error',netLost)}
+}
+function enterOnlineSel(){clearMatch();NET.ready=false;NET.oppReady=false;screen='sel';show('sel');selUpdate();$('goB').textContent='준비 완료';$('selNet').textContent='상대와 연결됨 · 기체를 고르고 준비 완료를 누르세요'}
+function startOnline(){const pool=ANIMALS.map((a,i)=>i).filter(i=>i!==NET.myPick&&i!==NET.oppPick).sort(()=>Math.random()-.5);
+ NET.ids=NET.mode===2?[NET.myPick,pool[0],NET.oppPick,pool[1]]:[NET.myPick,NET.oppPick];restartOnline()}
+function restartOnline(){mode=NET.mode;netSend({t:'start',ids:NET.ids,mode:NET.mode});buildMatch(NET.ids)}
+function onNet(d){if(!d||!d.t)return;switch(d.t){
+ case 'hello':NET.mode=mode=d.mode;enterOnlineSel();break;
+ case 'ready':NET.oppReady=true;NET.oppPick=d.pick;$('selNet').textContent=NET.ready?'시작합니다…':'상대 준비 완료 · 기체를 고르세요';if(NET.host&&NET.ready)startOnline();break;
+ case 'start':if(!NET.host){mode=NET.mode=d.mode;NET.ids=d.ids;buildMatch(d.ids)}break;
+ case 's':if(!NET.host&&mechs.length)applySnap(d);break;
+ case 'i':if(NET.host){const m=mechs.find(m=>m.remote);if(m){Object.assign(m.inp,d.i);Object.assign(m.press,d.p||{})}}break;
+ case 'again':if(NET.host&&state==='over')restartOnline();break;
+ case 'tosel':enterOnlineSel();break}}
+const R2=v=>Math.round(v*100)/100;
+function sendSnap(){netSend({t:'s',st:state,stT:R2(stT),cl:R2(clock),rd:round,w:wins,sk:R2(shake),ac:allyCmd,
+ m:mechs.map(m=>[R2(m.x),R2(m.y),R2(m.z),R2(m.face),R2(m.vx),R2(m.vz),R2(m.vy),Math.round(m.hp),Math.round(m.en),Math.round(m.gauge),m.ammo,R2(m.reload),R2(m.stun),m.guard?1:0,m.boost?1:0,R2(m.dashT),R2(m.flash),m.ko?1:0,R2(m.ph),R2(m.land),R2(m.oh),R2(m.posing),R2(m.boostAmt),
+  m.act?[m.act.type,R2(m.act.t),m.act.dur,m.act.wind,m.act.step||0,m.act.appr?1:0]:0,m.target?mechs.indexOf(m.target):-1]),
+ p:proj.map(p=>[R2(p.x),R2(p.y),R2(p.z),R2(p.vx),R2(p.vz),p.o.team,p.big?1:0]),
+ b:beams.map(b=>b.visible?[R2(b.position.x),R2(b.position.y),R2(b.position.z),R2(b.rotation.y),R2(b.scale.x),R2(b.scale.z)]:0),e:NET.ev});NET.ev=[]}
+const SWAP={'#ffd21a':'#ff4d4d','#ff4d4d':'#ffd21a','#ffe680':'#ff8a7a','#ff8a7a':'#ffe680'},colC={};
+const C_=h=>{h=SWAP[h]||h;return colC[h]||(colC[h]=new THREE.Color(h))};
+function playEv(e){NET.mute++;try{switch(e[0]){
+ case 'b':burst(e[1],e[2],e[3],e[4],e[5],C_(e[6]),e[7],e[8]||undefined);break;
+ case 'r':ring(e[1],e[2],e[3],C_(e[4]),e[5]);break;
+ case 'f':{const o=e[2];o.col=C_(o.col);fxA(e[1],o);break}
+ case 'sl':{const m=mechs[e[1]];if(m)slashFx0(m,e[2],C_(e[3]),e[4]);break}
+ case 'hit':{const a=mechs[e[5]],t=mechs[e[6]];if(!a||!t)break;const hp=new THREE.Vector3(e[1],e[2],e[3]);t.flash=1;chip(t,hp,e[7]);impact(hp,e[4],a,t);break}
+ case 'ko':{const t=mechs[e[1]];if(t&&!t.ko)koMech0(t);break}
+ case 'ban':banner(e[1],e[2],true);break}}catch(_){}finally{NET.mute--}}
+function resetVisuals(){for(const m of mechs){m.ko=false;for(const P of m.rig.parts){P.sol.forEach(q=>q.gone=false);P.put()}m.rig.root.visible=true;m.ringM.visible=true;m.nx=undefined}parts=[]}
+function applySnap(s){
+ const prev=state,pw=wins.slice();state=s.st;stT=s.stT;clock=s.cl;round=s.rd;wins=s.w;shake=Math.max(shake,s.sk);allyCmd=s.ac;
+ if(prev!==state&&state==='intro'){resetVisuals();show('fight')}
+ s.m.forEach((a,i)=>{const m=mechs[i];if(!m)return;
+  if(m.nx===undefined||Math.hypot(m.x-a[0],m.z-a[2])>45){m.x=a[0];m.y=a[1];m.z=a[2];m.face=a[3]}m.nx=a[0];m.ny=a[1];m.nz=a[2];m.nface=a[3];
+  const oh0=m.oh;m.vx=a[4];m.vz=a[5];m.vy=a[6];m.hp=a[7];m.en=a[8];m.gauge=a[9];m.ammo=a[10];m.reload=a[11];m.stun=a[12];m.guard=!!a[13];m.boost=!!a[14];m.dashT=a[15];m.flash=Math.max(m.flash,a[16]);
+  m.ph=a[18];m.land=a[19];m.oh=a[20];m.posing=a[21];m.boostAmt=a[22];
+  const ac=a[23];if(ac){if(!m.act||m.act.type!==ac[0]||m.act.step!==ac[4])m.act={hitDone:{}};Object.assign(m.act,{type:ac[0],t:ac[1],dur:ac[2],wind:ac[3],step:ac[4],appr:!!ac[5]})}else m.act=null;
+  m.target=a[24]>=0?mechs[a[24]]:null;if(m.isP&&m.oh>0&&oh0<=0)banner('오버히트',.7,true);
+  if(a[17]&&!m.ko){NET.mute++;koMech0(m);NET.mute--}});
+ proj=s.p.map(p=>({x:p[0],y:p[1],z:p[2],vx:p[3],vz:p[4],o:{team:p[5]},big:!!p[6],life:1}));
+ s.b.forEach((b,i)=>{const B=beams[i];if(!b){B.visible=false;return}B.visible=true;B.position.set(b[0],b[1],b[2]);B.rotation.set(0,b[3],0);B.scale.set(b[4],b[4],b[5])});
+ for(const e of s.e)playEv(e);
+ if(prev!==state){if(state==='ko'){const w=wins[0]>pw[0]?0:1;setTimeout(()=>{if(state==='ko')banner(w===MYT()?'라운드 승리':'라운드 패배',1,true)},1300)}if(state==='over')endMatch()}
+}
+function guestTick(dt){
+ playerInput();
+ if(player){NET.sendT+=dt;const hp=Object.keys(player.press).length>0;if(hp||NET.sendT>=1/30){NET.sendT=0;netSend({t:'i',i:{mx:player.inp.mx,mz:player.inp.mz,guard:!!player.inp.guard,boost:!!player.inp.boost},p:player.press});player.press={}}}
+ const k=Math.min(1,dt*16);
+ for(const m of mechs){m.flash=Math.max(0,m.flash-dt*5);if(m.nx===undefined)continue;m.nx+=m.vx*dt;m.nz+=m.vz*dt;m.x+=(m.nx-m.x)*k;m.y+=(m.ny-m.y)*k;m.z+=(m.nz-m.z)*k;
+  let d=m.nface-m.face;d=Math.atan2(Math.sin(d),Math.cos(d));m.face+=d*k;if(m.act)m.act.t+=dt}
+ for(const p of proj){p.x+=p.vx*dt;p.z+=p.vz*dt}
+}
+for(const b of document.querySelectorAll('[data-nm]'))b.addEventListener('click',()=>{netMode=+b.dataset.nm;document.querySelectorAll('[data-nm]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('onlineB').addEventListener('click',()=>{screen='online';show('online');netStatus('')});
+$('hostB').addEventListener('click',()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<5;i++)c+=A[Math.random()*A.length|0];NET.mode=netMode;netOpen(true,c)});
+$('joinB').addEventListener('click',()=>{const c=$('codeI').value.trim().toUpperCase();if(c.length!==5){netStatus('코드 5자리를 입력하세요');return}netOpen(false,c)});
+$('codeI').addEventListener('keydown',e=>{if(e.key==='Enter')$('joinB').click()});
 $('resumeB').addEventListener('click',()=>setPause(false));$('pauseB').addEventListener('click',()=>setPause(true));
 $('prevB').addEventListener('click',()=>selMove(-1));$('nextB').addEventListener('click',()=>selMove(1));
 $('dots').innerHTML=ANIMALS.map(()=>'<i></i>').join('');
@@ -886,7 +1084,7 @@ let selAng=0,selDrag=null;
 function selMove(d){pickI=(pickI+d+12)%12;selUpdate()}
 function selUpdate(){
  const a=ANIMALS[pickI],role=ROLE[a.id],rk=RK[a.id];
- $('iCode').textContent=a.code;$('iName').textContent=a.ko;$('iRole').textContent=RNAME[role]+' · '+(mode===2?'2 VS 2':'1 VS 1');
+ $('iCode').textContent=a.code;$('iName').textContent=a.ko;$('iRole').textContent=RNAME[role]+' · '+(mode===2?'2 VS 2':'1 VS 1')+(NET.on?' · 온라인':'');
  rk.forEach((v,i)=>$('s'+i).style.width=v*20+'%');
  const wpn=a.id==='scorpion'?'집게 + 독침 꼬리':a.id==='shark'?'라이플 + 팔 칼날':WNAME[a.wp||'rifle'];
  $('iKit').innerHTML=`<b>무기</b> ${wpn}<br><b>스킬</b> ${SK[role]}<br><b>필살기</b> ${UL[role]}`;
@@ -907,7 +1105,7 @@ function drawArena(dt,t){
      spawn({x:fxV.x,y:fxV.y,z:fxV.z,vx:-m.vx*.5+(Math.random()-.5)*12,vy:-6+(Math.random()-.5)*10,vz:-m.vz*.5+(Math.random()-.5)*12,col:Math.random()<.5?WHITE:YEL,life:.22,s:sz})}
     if(Math.random()<.5)spawn({x:m.x+(Math.random()-.5)*8,y:.6,z:m.z+(Math.random()-.5)*8,vx:-m.vx*.3,vy:2,vz:-m.vz*.3,col:WHITE,life:.3,s:.8,glow:false})}
    const a=m.act;if(a&&!a.appr&&(a.type==='melee'||a.type==='spin'||a.type==='lunge'||a.type==='quake')&&a.t>a.wind*.5){
-    const L=a.type==='melee'&&a.step===1,arm=L?J.faL:J.faR,tp=L?m.rig.tipL:m.rig.tipR,col=m.team?TRAILR:TRAILY;
+    const L=a.type==='melee'&&a.step===1,arm=L?J.faL:J.faR,tp=L?m.rig.tipL:m.rig.tipR,col=foeT(m.team)?TRAILR:TRAILY;
     for(const k of[.45,.7,1]){fxV.copy(tp).multiplyScalar(k);arm.localToWorld(fxV);spawn({x:fxV.x,y:fxV.y,z:fxV.z,col,life:.3,s:1.5*k+.4})}}}
   for(const P of m.rig.parts)P.ms.material.emissive.setRGB(m.flash*1.7,m.flash*1.5,m.flash*1.1);
   if(m.flash>.2&&dt>0){g.position.x+=(Math.random()-.5)*m.flash*2.6;g.position.z+=(Math.random()-.5)*m.flash*2.6}
@@ -917,28 +1115,36 @@ function drawArena(dt,t){
  for(const p of parts){p.vy-=p.grav*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;if(p.y<p.s/2){p.y=p.s/2;p.vy*=-.3;p.vx*=.6;p.vz*=.6}
   const s=p.glow?p.s*Math.min(1,p.life/p.max*1.5):p.s*Math.min(1,p.life*2);mtx.makeScale(s,s,s);mtx.setPosition(p.x,p.y,p.z);
   if(p.glow&&gi<PM){pG.setMatrixAt(gi,mtx);pG.setColorAt(gi++,p.col)}else if(!p.glow&&si<PM){pS.setMatrixAt(si,mtx);pS.setColorAt(si++,p.col)}}
- for(const p of proj){if(gi>=PM)break;const s=p.big?2.4:1.5;mtx.makeScale(s,s,s*2.2);mtx.setPosition(p.x,p.y,p.z);pG.setMatrixAt(gi,mtx);pG.setColorAt(gi++,p.o.team?RED:YEL)}
+ for(const p of proj){if(gi>=PM)break;const s=p.big?2.4:1.5;mtx.makeScale(s,s,s*2.2);mtx.setPosition(p.x,p.y,p.z);pG.setMatrixAt(gi,mtx);pG.setColorAt(gi++,foeT(p.o.team)?RED:YEL)}
  if(player&&player.target&&!player.target.ko&&state==='fight'){const tg=player.target;for(let k=0;k<3&&gi<PM;k++){const s=2.2-k*.6;mtx.makeScale(s,s*.6,s);mtx.setPosition(tg.x,tg.y+52-k*1.3+Math.sin(t*5)*.8,tg.z);pG.setMatrixAt(gi,mtx);pG.setColorAt(gi++,YEL)}}
  pS.count=si;pG.count=gi;for(const m of[pS,pG]){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}
+ if(player){const fpOk=state!=='vs'&&!player.ko&&screen!=='res',hA=view===2&&fpOk,hT=view===3&&fpOk;for(const k in player.rig.P)player.rig.P[k].grp.visible=!(hA||(hT&&!k.startsWith('fa')))}
+ const fpv=(view===2||view===3)&&player&&!player.ko&&state!=='vs'&&state!=='menu';
  // camera
  if(state==='vs'){
   const per=1.05,i=Math.min(vsOrder.length-1,Math.floor(stT/per)),m=vsOrder[i],u=(stT-i*per)/per;
-  if(u<.05&&!m.posing){m.posing=.9;banner(m.a.ko+'<small>'+m.a.code+(m.team?' · 적':m.isP?' · 나':' · 아군')+'</small>',.9)}
+  if(u<.05&&!m.posing){m.posing=.9;banner(m.a.ko+'<small>'+m.a.code+(foeT(m.team)?' · 적':m.isP?' · 나':' · 아군')+'</small>',.9,true)}
   const[fx,fz]=fwd(m.face),[rx,rz]=rgt(m.face),side=(i%2?1:-1)*(10+u*16);
   tmpV.set(m.x+fx*36+rx*side,16+u*10,m.z+fz*36+rz*side);camP.lerp(tmpV,Math.min(1,dt*(u<.1?20:4)));tmpV.set(m.x,26,m.z);camT.lerp(tmpV,Math.min(1,dt*(u<.1?20:6)));
  }else if(player&&state!=='menu'){
   const me=!player.ko?player:allies(player)[0]||player,tg=me.target||mechs.find(m=>m.team!==me.team)||me,ang=tg===me?me.face:angTo(me,tg);
-  const[fx,fz]=fwd(ang),[rx,rz]=rgt(ang),bA=me.boostAmt,back=(touch?84:78)+bA*10;
-  tmpV.set(me.x-fx*back+rx*14,me.y*.6+42-bA*8,me.z-fz*back+rz*14);camP.lerp(tmpV,Math.min(1,dt*(5-bA*2)));
-  tmpV.set(me.x*.45+tg.x*.55,20+me.y*.3,me.z*.45+tg.z*.55);camT.lerp(tmpV,Math.min(1,dt*6));
+  const[fx,fz]=fwd(ang),[rx,rz]=rgt(ang),bA=me.boostAmt;
+  if(fpv){me.rig.root.updateMatrixWorld(true);tmpV.set(0,11.5,4.2);me.rig.J.torso.localToWorld(tmpV);camP.copy(tmpV);
+   if(tg===me)tmpV.set(me.x+fx*100,camP.y,me.z+fz*100);else tmpV.set(tg.x,tg.y+24,tg.z);camT.lerp(tmpV,Math.min(1,dt*14))}
+  else if(view===4){const cx=(me.x+tg.x)/2,cz=(me.z+tg.z)/2,d=Math.max(70,dist(me,tg)*.9+55);tmpV.set(cx+rx*d,30+me.y*.4,cz+rz*d);camP.lerp(tmpV,Math.min(1,dt*3));tmpV.set(cx,20,cz);camT.lerp(tmpV,Math.min(1,dt*5))}
+  else{const back=(view===1?150:(touch?84:78))+bA*10,hh=view===1?95:42;
+   tmpV.set(me.x-fx*back+rx*14,me.y*.6+hh-bA*8,me.z-fz*back+rz*14);camP.lerp(tmpV,Math.min(1,dt*(5-bA*2)));
+   tmpV.set(me.x*.45+tg.x*.55,20+me.y*.3,me.z*.45+tg.z*.55);camT.lerp(tmpV,Math.min(1,dt*6))}
   sun.position.set(me.x-90,80,me.z-120);sun.target.position.set(me.x,0,me.z);
  }else{const a=t*.07;tmpV.set(Math.sin(a)*250,60+Math.sin(t*.2)*16,Math.cos(a)*250);camP.lerp(tmpV,Math.min(1,dt*2));camT.set(0,14,0)}
- cam.position.copy(camP);if(shake>0){cam.position.x+=(Math.random()-.5)*shake*3;cam.position.y+=(Math.random()-.5)*shake*3;shake=Math.max(0,shake-dt*3)}
+ cam.position.copy(camP);if(shake>0){const sk=fpv?1.2:3;cam.position.x+=(Math.random()-.5)*shake*sk;cam.position.y+=(Math.random()-.5)*shake*sk;shake=Math.max(0,shake-dt*3)}
  cam.lookAt(camT);fxUpdate(dt);punch=Math.max(0,punch-dt*4);
- {const bA=player&&state!=='menu'&&state!=='vs'?player.boostAmt:0,f=baseFov+bA*9-punch*6;if(Math.abs(cam.fov-f)>.05){cam.fov=f;cam.updateProjectionMatrix()}
+ {const bA=player&&state!=='menu'&&state!=='vs'?player.boostAmt:0,f=baseFov+(fpv?16:0)+bA*9-punch*6;if(Math.abs(cam.fov-f)>.05){cam.fov=f;cam.updateProjectionMatrix()}
   spd.style.opacity=(bA*.55).toFixed(2);if(bA>.05)spd.style.transform='rotate('+(Math.random()*6)+'deg) scale(1.2)'}
+ {const cockOn=fpv&&view===2&&screen==='fight';$('cock').hidden=!cockOn;const tg=player&&player.target,ro=$('ret');
+  if(fpv&&screen==='fight'&&tg&&!tg.ko){pv.set(tg.x,tg.y+24,tg.z).project(cam);if(pv.z<1){ro.hidden=false;ro.style.left=((pv.x+1)/2*innerWidth)+'px';ro.style.top=((1-pv.y)/2*innerHeight)+'px';$('retD').textContent='LOCK '+Math.round(dist(player,tg))+'m'}else ro.hidden=true}else ro.hidden=true}
  if(state!=='menu'&&player){
-  $('tm').textContent=Math.ceil(clock);$('pp').textContent='나 '+'●'.repeat(wins[0])+'○'.repeat(2-wins[0])+'  '+'●'.repeat(wins[1])+'○'.repeat(2-wins[1])+' 적';
+  $('tm').textContent=Math.ceil(clock);{const a=wins[MYT()],b=wins[1-MYT()];$('pp').textContent='나 '+'●'.repeat(a)+'○'.repeat(Math.max(0,2-a))+'  '+'●'.repeat(b)+'○'.repeat(Math.max(0,2-b))+' 적'}
   for(const m of mechs){const b=$('b'+m.slot);if(!b)continue;b.querySelector('i').style.width=(m.hp/m.hpMax*100)+'%';b.classList.toggle('ko',m.ko)}
   $('en').style.width=player.en+'%';$('en').parentNode.classList.toggle('oh',player.oh>0);$('ul').style.width=player.gauge+'%';$('ulw').classList.toggle('full',player.gauge>=100);$('tult').classList.toggle('ready',player.gauge>=100);
   $('am').textContent=player.reload>0?'재장전…':'탄 '+player.ammo+'/'+ammoMax(player);
@@ -958,12 +1164,14 @@ function drawHangar(dt,t){
 let last=performance.now(),acc=0;
 function loop(now){
  requestAnimationFrame(loop);let dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;
- if(screen==='sel'){drawHangar(dt,t);ren.render(hangar,cam);return}
+ if(screen==='sel'||(screen==='help'&&helpFrom==='sel')){drawHangar(dt,t);ren.render(hangar,cam);return}
+ if(NET.on&&!NET.host){guestTick(dt);drawArena(dt,t);ren.render(arena,cam);return}
  if(!paused){
   if(state==='vs'){stT+=dt;if(stT>vsOrder.length*1.05+.2){show('fight');startRound()}}
   if(state==='intro'){stT+=dt;if(stT>1.4&&stT-dt<=1.4)banner('시작!',.6);if(stT>1.8)state='fight'}
   if(state==='ko'){stT+=dt;if(stT>2.8){if(wins[0]>=2||wins[1]>=2)endMatch();else{round++;startRound()}}}
   playerInput();
+  if(NET.on&&NET.host&&mechs.length){NET.sendT+=dt;if(NET.sendT>=1/30){NET.sendT=0;sendSnap()}}
   if(hitStop>0){hitStop-=dt;dt*=.15}
   acc+=dt;while(acc>=1/60){step(1/60);acc-=1/60}
  }
@@ -974,7 +1182,7 @@ addEventListener('resize',resize);resize();
 show('title');requestAnimationFrame(loop);
 window.__game={sim:n=>{for(let i=0;i<n;i++){if(state==='vs'){stT+=1/60;if(stT>vsOrder.length*1.05+.2){show('fight');startRound()}}if(state==='intro'){stT+=1/60;if(stT>1.8)state='fight'}if(state==='ko'){stT+=1/60;if(stT>2.8){if(wins[0]>=2||wins[1]>=2)endMatch();else{round++;startRound()}}}step(1/60)}},
  set auto(v){autoP=v},get wins(){return wins},get state(){return state},get mechs(){return mechs},go,newMatch,setPick:i=>{pickI=i},setMode:v=>{mode=v},get screen(){return screen},
- snap:(t)=>{for(const m of mechs)applyPose(m,.05,t)},hitTest:d=>hit(mechs[0],mechs[1],d,{})};
+ snap:(t)=>{for(const m of mechs)applyPose(m,.05,t)},hitTest:d=>hit(mechs[0],mechs[1],d,{}),netSim:n=>{for(let i=0;i<n;i++){window.__game.sim(1);if(i%2===0&&NET.on&&NET.host)sendSnap()}},set view(v){setView(v)}};
 }
 </script>
 </body>
