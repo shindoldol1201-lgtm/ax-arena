@@ -1,0 +1,10 @@
+{
+  "name": "ax-arena",
+  "private": true,
+  "version": "1.0.0",
+  "description": "AX Arena game page and online match relay",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "ws": "^8.18.0" }
+}

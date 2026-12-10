@@ -270,7 +270,6 @@ kbd.t{background:rgba(255,255,255,.12);color:#fff;box-shadow:none;border:1px sol
  <button class="tb" data-k="help" style="right:144px;top:120px;width:54px;height:54px">조작</button>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1045,17 +1044,27 @@ $('viewB').addEventListener('click',()=>setView(view+1));
 let netMode=1;
 const netStatus=h=>{$('netS').innerHTML=h};
 function netSend(d){try{if(NET.conn&&NET.conn.open)NET.conn.send(d)}catch(_){}}
-function netClose(){const c=NET.conn,p=NET.peer;Object.assign(NET,{on:false,host:false,conn:null,peer:null,ev:[],ready:false,oppReady:false});try{c&&c.close()}catch(_){}try{p&&p.destroy()}catch(_){}}
+function netClose(){const p=NET.peer;Object.assign(NET,{on:false,host:false,conn:null,peer:null,ev:[],ready:false,oppReady:false});try{p&&p.close()}catch(_){}}
 function netLost(){if(!NET.on)return;netClose();go('title');banner('상대와 연결이 끊겼어요',2.2,true)}
+const ONLINE_HOST='ax-arena-online.onrender.com';
+const sameOrigin=location.protocol.startsWith('http')&&(location.host===ONLINE_HOST||/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(location.host));
+const WS_URL=sameOrigin?(location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws':'wss://'+ONLINE_HOST+'/ws';
+const HEALTH_URL=sameOrigin?'/healthz':'https://'+ONLINE_HOST+'/healthz';
+function wakeServer(){try{fetch(HEALTH_URL,{mode:'no-cors',cache:'no-store'}).catch(()=>{})}catch(_){}}
 function netOpen(host,code){
- if(!window.Peer){netStatus('온라인 모듈을 불러오지 못했어요. 인터넷 연결을 확인하세요.');return}
- netClose();NET.host=host;const id='axarena-'+code;
- const peer=NET.peer=host?new Peer(id):new Peer();
- peer.on('error',e=>{const m={'unavailable-id':'이미 쓰이는 코드예요. 다시 만들어 주세요.','peer-unavailable':'그 코드의 방을 찾지 못했어요.','network':'네트워크 오류가 났어요.','server-error':'연결 서버 오류예요. 잠시 후 다시 시도하세요.'}[e.type]||('연결 오류: '+e.type);netStatus(m);if(NET.on)netLost()});
- if(host){netStatus('방을 만드는 중…');peer.on('open',()=>netStatus('방 코드<b>'+code+'</b>친구가 이 코드로 참가하길 기다리는 중…'));peer.on('connection',c=>{if(NET.conn){c.close();return}bind(c)})}
- else{netStatus('방을 찾는 중…');peer.on('open',()=>bind(peer.connect(id,{reliable:true,serialization:'json'})))}
- function bind(c){NET.conn=c;c.on('open',()=>{NET.on=true;NET.team=NET.host?0:1;netStatus('연결됐어요!');if(NET.host){mode=NET.mode;netSend({t:'hello',mode:NET.mode});enterOnlineSel()}});
-  c.on('data',onNet);c.on('close',netLost);c.on('error',netLost)}
+ netClose();NET.host=host;netStatus('온라인 서버에 연결하는 중…<br><small>서버가 쉬고 있었다면 최대 1분쯤 걸려요</small>');
+ let ws;try{ws=new WebSocket(WS_URL)}catch(_){netStatus('온라인 서버에 연결하지 못했어요.');return}
+ NET.peer=ws;const conn={open:false,send:d=>{if(ws.readyState===1)ws.send(JSON.stringify(d))},close:()=>{try{ws.close()}catch(_){}}};
+ const slow=setTimeout(()=>{if(NET.peer===ws&&ws.readyState===0)netStatus('서버를 깨우는 중이에요… 조금만 기다려 주세요')},6000);
+ ws.onopen=()=>{clearTimeout(slow);ws.send(JSON.stringify({t:host?'host':'join',code}));netStatus(host?'방을 만드는 중…':'방을 찾는 중…')};
+ ws.onmessage=ev=>{let d;try{d=JSON.parse(ev.data)}catch(_){return}
+  if(d.t==='hosted'){netStatus('방 코드<b>'+code+'</b>친구가 이 코드로 참가하길 기다리는 중…');return}
+  if(d.t==='err'){netStatus({taken:'이미 쓰이는 코드예요. 방을 다시 만들어 주세요.',noroom:'그 코드의 방을 찾지 못했어요. 코드와 방장 화면을 확인하세요.',full:'이미 두 명이 들어간 방이에요.'}[d.m]||'오류가 났어요.');return}
+  if(d.t==='peer'){NET.conn=conn;conn.open=true;NET.on=true;NET.team=host?0:1;netStatus('연결됐어요!');if(host){mode=NET.mode;netSend({t:'hello',mode:NET.mode});enterOnlineSel()}return}
+  if(d.t==='left'){netLost();return}
+  onNet(d)};
+ ws.onerror=()=>{if(!NET.on&&NET.peer===ws)netStatus('온라인 서버에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도하세요.')};
+ ws.onclose=()=>{clearTimeout(slow);if(NET.peer!==ws)return;if(NET.on)netLost();else netStatus('서버 연결이 끊겼어요. 다시 시도해 주세요.')};
 }
 function enterOnlineSel(){clearMatch();NET.ready=false;NET.oppReady=false;screen='sel';show('sel');selUpdate();$('goB').textContent='준비 완료';$('selNet').textContent='상대와 연결됨 · 기체를 고르고 준비 완료를 누르세요'}
 function startOnline(){const pool=ANIMALS.map((a,i)=>i).filter(i=>i!==NET.myPick&&i!==NET.oppPick).sort(()=>Math.random()-.5);
@@ -1110,7 +1119,7 @@ function guestTick(dt){
  for(const p of proj){p.x+=p.vx*dt;p.z+=p.vz*dt}
 }
 for(const b of document.querySelectorAll('[data-nm]'))b.addEventListener('click',()=>{netMode=+b.dataset.nm;document.querySelectorAll('[data-nm]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-$('onlineB').addEventListener('click',()=>{screen='online';show('online');netStatus('')});
+$('onlineB').addEventListener('click',()=>{screen='online';show('online');netStatus('');wakeServer()});
 $('hostB').addEventListener('click',()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<5;i++)c+=A[Math.random()*A.length|0];NET.mode=netMode;netOpen(true,c)});
 $('joinB').addEventListener('click',()=>{const c=$('codeI').value.trim().toUpperCase();if(c.length!==5){netStatus('코드 5자리를 입력하세요');return}netOpen(false,c)});
 $('codeI').addEventListener('keydown',e=>{if(e.key==='Enter')$('joinB').click()});
