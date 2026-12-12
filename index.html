@@ -92,7 +92,7 @@ kbd.t{background:rgba(255,255,255,.12);color:#fff;box-shadow:none;border:1px sol
 #ret{position:fixed;width:70px;height:70px;transform:translate(-50%,-50%);pointer-events:none;border:2px solid #ff4d4d;border-radius:4px;clip-path:polygon(0 0,30% 0,30% 6%,6% 6%,6% 30%,0 30%,0 70%,6% 70%,6% 94%,30% 94%,30% 100%,70% 100%,70% 94%,94% 94%,94% 70%,100% 70%,100% 30%,94% 30%,94% 6%,70% 6%,70% 0,100% 0,100% 100%,0 100%)}
 #ret span{position:absolute;left:100%;top:0;margin-left:6px;font-size:12px;color:#ff8a7a;white-space:nowrap;font-weight:600}
 #viewB{position:fixed;left:calc(50% + 70px);top:calc(max(10px,env(safe-area-inset-top)) + 62px);min-height:36px;padding:0 12px;font-size:13px}
-.touch #viewB{top:auto;bottom:max(10px,env(safe-area-inset-bottom))}
+.touch #viewB{top:auto;left:auto;right:calc(50% + 50px);bottom:max(10px,env(safe-area-inset-bottom))}
 /* HUD */
 .hud{position:fixed;left:0;right:0;top:0;display:grid;grid-template-columns:1fr auto 1fr;gap:12px;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));pointer-events:none}
 .team{display:grid;gap:5px;align-content:start}.team.b{justify-items:end}
@@ -129,7 +129,7 @@ kbd.t{background:rgba(255,255,255,.12);color:#fff;box-shadow:none;border:1px sol
 .tb{position:absolute;pointer-events:auto;touch-action:none;width:62px;height:62px;border-radius:50%;background:rgba(10,12,20,.45);border:2px solid rgba(255,255,255,.5);
  color:#fff;font:600 13px "Chakra Petch",sans-serif;display:grid;place-items:center;padding:0;min-height:0}
 .tb.big{width:84px;height:84px;font-size:15px}.tb.on{background:var(--acc);color:#14161c}
-.tb.ult{background:var(--acc);color:#14161c;display:none}.tb.ult.ready{display:grid}
+.tb.ult{background:var(--acc);color:#14161c;box-shadow:0 0 18px var(--acc);animation:ultP 1s infinite}@keyframes ultP{50%{box-shadow:0 0 4px var(--acc)}}.tb[hidden]{display:none}
 .touch .me{bottom:auto;top:calc(max(10px,env(safe-area-inset-top)) + 64px);width:min(300px,46vw)}.touch .hint{display:none}.touch #pauseB{top:auto;bottom:max(10px,env(safe-area-inset-bottom))}
 @media(max-width:700px){.bar{width:40vw;font-size:11.5px}.time{font-size:26px}.modes{grid-template-columns:1fr 1fr 1fr;gap:8px}.mode b{font-size:26px!important}.mode{min-height:140px;padding:14px}.mode b{font-size:32px}
  .info{width:auto;right:max(18px,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 72px);padding:12px 14px}.info h3{font-size:26px}.kit{display:none}
@@ -179,10 +179,10 @@ kbd.t{background:rgba(255,255,255,.12);color:#fff;box-shadow:none;border:1px sol
  <div class="help" id="helpK">
   <section><h3>이동</h3><dl>
    <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>이동 (항상 타깃을 바라봄)</dd>
-   <dt><kbd>Shift</kbd> 탭</dt><dd>스텝 — 순간 회피, 짧은 무적</dd>
+   <dt><kbd>Shift</kbd> 탭</dt><dd><b>회피 기동</b> — A·D와 함께면 그쪽으로 회전 회피, S와 함께면 백플립. 무적 0.34초 · 에너지 16 (<kbd>C</kbd>도 같음)</dd>
    <dt><kbd>Shift</kbd> 길게</dt><dd>부스트 — 고속 활주, 게이지 소모</dd>
    <dt><kbd>Space</kbd></dt><dd>점프 · 공중에서 한 번 더</dd>
-   <dt><kbd>C</kbd> / <kbd>L</kbd></dt><dd><b>회피 기동</b> — A·D와 함께 누르면 그쪽으로 회전 회피, S와 함께면 백플립. 무적 0.34초 · 에너지 16</dd></dl></section>
+</dl></section>
   <section><h3>공격</h3><dl>
    <dt><kbd>J</kbd> / 좌클릭</dt><dd>근접 — 멀면 부스트 베기로 돌진</dd>
    <dt><kbd>K</kbd> / 우클릭</dt><dd>사격 — 탄을 다 쓰면 자동 재장전</dd>
@@ -204,7 +204,7 @@ kbd.t{background:rgba(255,255,255,.12);color:#fff;box-shadow:none;border:1px sol
    <dt><kbd>H</kbd></dt><dd>이 화면 열기/닫기</dd>
    <dt><kbd>Esc</kbd></dt><dd>일시정지 (온라인 제외)</dd></dl></section>
   <section><h3>알아두면 좋은 것</h3>
-   <p><b>파란 게이지</b>는 부스트·스텝·가드에 쓰여요. 다 쓰면 <b>오버히트</b>로 잠시 느려지고 부스트를 못 써요.</p>
+   <p><b>파란 게이지</b>는 부스트·회피·가드에 쓰여요. 다 쓰면 <b>오버히트</b>로 잠시 느려지고 부스트를 못 써요.</p>
    <p>맞기 직전에 가드를 누르면 <b>저스트 가드</b> — 상대가 휘청이고 필살 게이지가 차요.</p>
    <p>가드 중에 계속 맞으면 게이지가 바닥나며 <b>가드 브레이크</b>.</p>
    <p>3판 2선승, 라운드당 90초. 시간이 끝나면 남은 체력 비율로 판정해요.</p></section>
@@ -214,16 +214,14 @@ kbd.t{background:rgba(255,255,255,.12);color:#fff;box-shadow:none;border:1px sol
   <section><h3>오른손</h3><dl>
    <dt><kbd class="t">근접</kbd></dt><dd>4번 연타 = 4연격 · 이어서 한 번 더 = 연계 필살 (게이지 50%)</dd>
    <dt><kbd class="t">사격</kbd></dt><dd>사격</dd>
-   <dt><kbd class="t">부스트</kbd></dt><dd>탭 = 스텝 · 길게 = 부스트 · 맞는 중 탭 = 버스트 탈출 (게이지 30%)</dd>
+   <dt><kbd class="t">회피</kbd></dt><dd>탭 = 조이스틱 방향으로 회피 기동 (공격 직전이면 저스트 회피 → 근접으로 카운터) · 길게 = 부스트 · 맞는 중 탭 = 버스트 탈출 (게이지 30%)</dd>
    <dt><kbd class="t">가드</kbd></dt><dd>누르는 동안 가드</dd>
-   <dt><kbd class="t">회피</kbd></dt><dd>조이스틱 방향으로 회피 기동 · 공격 직전에 쓰면 저스트 회피 → 근접으로 카운터</dd>
    <dt><kbd class="t">점프</kbd></dt><dd>점프 · 공중에서 한 번 더</dd>
-   <dt><kbd class="t">스킬</kbd></dt><dd>기체별 스킬 · 연격이 맞은 직후 누르면 캔슬</dd>
-   <dt><kbd class="t">필살</kbd></dt><dd>게이지가 차면 화면 가운데에 나타나요</dd></dl></section>
+   <dt><kbd class="t">스킬</kbd></dt><dd>기체별 스킬 · 연격이 맞은 직후 누르면 캔슬 · 노란 게이지가 가득 차면 버튼이 <b>필살</b>로 바뀌어요</dd></dl></section>
   <section><h3>위쪽</h3><dl>
-   <dt><kbd class="t">타깃</kbd></dt><dd>타깃 전환 (2대2)</dd>
-   <dt><kbd class="t">지시</kbd></dt><dd>아군 지시 (2대2)</dd>
-   <dt><kbd class="t">시점</kbd></dt><dd>시점 전환</dd></dl>
+   <dt><kbd class="t">타깃</kbd></dt><dd>타깃 전환 (2대2에서만 보여요 · 아군은 같은 적을 집중 공격)</dd>
+   <dt><kbd class="t">시점</kbd></dt><dd>시점 전환</dd>
+   <dt><kbd class="t">일시정지</kbd></dt><dd>일시정지 · 조작법 (온라인에선 조작법)</dd></dl>
    <p>기체 선택 화면에서는 좌우로 밀어서 기체를 넘기고, 끌어서 돌려볼 수 있어요.</p></section>
  </div>
 </section>
@@ -265,15 +263,11 @@ kbd.t{background:rgba(255,255,255,.12);color:#fff;box-shadow:none;border:1px sol
  <div class="joy" id="joy"><i id="knob"></i></div>
  <button class="tb big" data-k="melee" style="right:96px;bottom:40px">근접</button>
  <button class="tb" data-k="ranged" style="right:112px;bottom:136px">사격</button>
- <button class="tb" data-k="dash" style="right:196px;bottom:34px">부스트</button>
+ <button class="tb" data-k="dash" style="right:196px;bottom:34px">회피</button>
  <button class="tb" data-k="guard" style="right:190px;bottom:118px">가드</button>
- <button class="tb" data-k="evade" style="right:276px;bottom:60px">회피</button>
  <button class="tb" data-k="jump" style="right:20px;bottom:40px">점프</button>
- <button class="tb" data-k="skill" style="right:30px;bottom:124px">스킬</button>
- <button class="tb ult" id="tult" data-k="ult" style="left:50%;bottom:64px;transform:translateX(-50%)">필살</button>
- <button class="tb" data-k="target" style="right:20px;top:120px;width:54px;height:54px">타깃</button>
- <button class="tb" data-k="cmd" style="right:82px;top:120px;width:54px;height:54px">지시</button>
- <button class="tb" data-k="help" style="right:144px;top:120px;width:54px;height:54px">조작</button>
+ <button class="tb" id="tsk" data-k="skill" style="right:30px;bottom:124px">스킬</button>
+ <button class="tb" id="ttg" data-k="target" style="right:24px;bottom:200px;width:54px;height:54px" hidden>타깃</button>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script>
@@ -823,6 +817,7 @@ function doInput(m,dt){
   const lh=m.lastHit,rushed=lh&&lh.act&&lh.act.type==='rush'&&lh.act.tg===m;
   if(p.dash&&m.gauge>=BURST&&!rushed&&m.hp>0){m.gauge-=BURST;breakaway(m,lh||m,true)}
   return}
+ if(p.dash){p.evade=1;p.dash=0}
  if(p.evade&&!m.evade&&(m.evCD||0)<=0&&m.en>=EVC&&m.oh<=0&&(!m.act||m.act.type==='shoot'||(m.act.type==='melee'&&!m.act.appr&&m.act.t>m.act.wind+.04))){startEvade(m);return}
  if(p.melee&&m.counter>0){m.evade=null;if(counterAtk(m))return}
  if(m.evade)return;
@@ -986,7 +981,7 @@ function banner(s,t,local){if(!local)rec(['ban',s,t]);const b=$('ban');b.innerHT
 const SCR={title:'sTitle',mode:'sMode',sel:'sSel',res:'sRes',pause:'sPause',online:'sOnline',help:'sHelp'};
 function show(name){
  for(const k in SCR){const el=$(SCR[k]);if(k===name){el.hidden=false;requestAnimationFrame(()=>el.classList.add('on'))}else{el.classList.remove('on');el.hidden=true}}
- const fight=name==='fight';$('hud').hidden=!fight;$('me').hidden=!fight;$('pauseB').hidden=!fight||NET.on;$('viewB').hidden=!fight;$('tc').classList.toggle('live',fight);if(!fight){$('cock').hidden=true;$('ret').hidden=true}
+ const fight=name==='fight';$('hud').hidden=!fight;$('me').hidden=!fight;$('pauseB').hidden=!fight;$('pauseB').textContent=NET.on?'조작법':'일시정지';$('ttg').hidden=mode!==2;$('viewB').hidden=!fight;$('tc').classList.toggle('live',fight);if(!fight){$('cock').hidden=true;$('ret').hidden=true}
 }
 function go(name){
  if(NET.on&&name==='sel'){netSend({t:'tosel'});enterOnlineSel();return}
@@ -1061,7 +1056,7 @@ function jmove(e){const r=jo.getBoundingClientRect(),dx=e.clientX-(r.left+r.widt
 let dashHold={};
 for(const b of document.querySelectorAll('.tb')){const k=b.dataset.k;
  b.addEventListener('pointerdown',e=>{e.preventDefault();if(k==='help'){openHelp();return}b.setPointerCapture(e.pointerId);b.classList.add('on');if(!player)return;
-  if(k==='dash'){dashHold={t:performance.now(),on:true};player.press.dash=1}else if(k==='guard')guardHold=true;else player.press[k]=1;try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}});
+  if(k==='dash'){dashHold={t:performance.now(),on:true};player.press.dash=1}else if(k==='skill'&&player.gauge>=100)player.press.ult=1;else if(k==='guard')guardHold=true;else player.press[k]=1;try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}});
  const up=()=>{b.classList.remove('on');if(k==='dash')dashHold={};if(k==='guard')guardHold=false};
  b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);
 }
@@ -1173,7 +1168,7 @@ $('onlineB').addEventListener('click',()=>{screen='online';show('online');netSta
 $('hostB').addEventListener('click',()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<5;i++)c+=A[Math.random()*A.length|0];NET.mode=netMode;netOpen(true,c)});
 $('joinB').addEventListener('click',()=>{const c=$('codeI').value.trim().toUpperCase();if(c.length!==5){netStatus('코드 5자리를 입력하세요');return}netOpen(false,c)});
 $('codeI').addEventListener('keydown',e=>{if(e.key==='Enter')$('joinB').click()});
-$('resumeB').addEventListener('click',()=>setPause(false));$('pauseB').addEventListener('click',()=>setPause(true));
+$('resumeB').addEventListener('click',()=>setPause(false));$('pauseB').addEventListener('click',()=>{if(NET.on)openHelp();else setPause(true)});
 $('prevB').addEventListener('click',()=>selMove(-1));$('nextB').addEventListener('click',()=>selMove(1));
 $('dots').innerHTML=ANIMALS.map(()=>'<i></i>').join('');
 
@@ -1246,7 +1241,7 @@ function drawArena(dt,t){
  if(state!=='menu'&&player){
   $('tm').textContent=Math.ceil(clock);{const a=wins[MYT()],b=wins[1-MYT()];$('pp').textContent='나 '+'●'.repeat(a)+'○'.repeat(Math.max(0,2-a))+'  '+'●'.repeat(b)+'○'.repeat(Math.max(0,2-b))+' 적'}
   for(const m of mechs){const b=$('b'+m.slot);if(!b)continue;b.querySelector('i').style.width=(m.hp/m.hpMax*100)+'%';b.classList.toggle('ko',m.ko)}
-  $('en').style.width=player.en+'%';$('en').parentNode.classList.toggle('oh',player.oh>0);$('ul').style.width=player.gauge+'%';$('ulw').classList.toggle('full',player.gauge>=100);$('tult').classList.toggle('ready',player.gauge>=100);
+  $('en').style.width=player.en+'%';$('en').parentNode.classList.toggle('oh',player.oh>0);$('ul').style.width=player.gauge+'%';$('ulw').classList.toggle('full',player.gauge>=100);{const r=player.gauge>=100,b=$('tsk');if(b.classList.contains('ult')!==r){b.classList.toggle('ult',r);b.textContent=r?'필살':'스킬'}}
   {const a=player.act,on=!!(a&&a.type==='melee'&&a.step===3&&(player.chain||0)>=3&&player.gauge>=50);$('fin').classList.toggle('on',on)}
   $('am').textContent=player.reload>0?'재장전…':'탄 '+player.ammo+'/'+ammoMax(player);
   $('cmd').textContent=mode===2?('아군 지시: '+(allyCmd==='focus'?'같은 적 집중':'다른 적 견제')+(touch?'':' (F)')):'';
