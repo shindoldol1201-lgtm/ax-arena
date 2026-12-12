@@ -181,7 +181,8 @@ kbd.t{background:rgba(255,255,255,.12);color:#fff;box-shadow:none;border:1px sol
    <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>이동 (항상 타깃을 바라봄)</dd>
    <dt><kbd>Shift</kbd> 탭</dt><dd>스텝 — 순간 회피, 짧은 무적</dd>
    <dt><kbd>Shift</kbd> 길게</dt><dd>부스트 — 고속 활주, 게이지 소모</dd>
-   <dt><kbd>Space</kbd></dt><dd>점프 · 공중에서 한 번 더</dd></dl></section>
+   <dt><kbd>Space</kbd></dt><dd>점프 · 공중에서 한 번 더</dd>
+   <dt><kbd>C</kbd> / <kbd>L</kbd></dt><dd><b>회피 기동</b> — A·D와 함께 누르면 그쪽으로 회전 회피, S와 함께면 백플립. 무적 0.34초 · 에너지 16</dd></dl></section>
   <section><h3>공격</h3><dl>
    <dt><kbd>J</kbd> / 좌클릭</dt><dd>근접 — 멀면 부스트 베기로 돌진</dd>
    <dt><kbd>K</kbd> / 우클릭</dt><dd>사격 — 탄을 다 쓰면 자동 재장전</dd>
@@ -192,6 +193,7 @@ kbd.t{background:rgba(255,255,255,.12);color:#fff;box-shadow:none;border:1px sol
    <dt>4연격 후 <kbd>J</kbd></dt><dd><b>연계 필살</b> — 4타가 모두 맞고 노란 게이지가 절반(흰 선) 이상이면 발동. 9연타 난무 후 마무리 일격</dd>
    <dt>연격 중 <kbd>E</kbd> / <kbd>R</kbd></dt><dd>캔슬 — 공격이 맞은 직후 스킬·필살기로 바로 이어가기</dd>
    <dt>맞는 중 <kbd>Shift</kbd></dt><dd><b>버스트 탈출</b> — 게이지 30%로 콤보를 끊고 주변 적을 밀쳐냄 (연계 필살 중엔 불가)</dd>
+   <dt>저스트 회피 → <kbd>J</kbd></dt><dd>공격이 닿기 직전에 회피하면 슬로모션 + 에너지·게이지 회복. 바로 J로 <b>카운터</b>(적 뒤로 순간이동 후 1.5배 일격)</dd>
    <dt>콤보 제한</dt><dd>연속으로 맞을수록 경직·피해가 줄고, 7타째엔 자동으로 튕겨나가요</dd></dl>
    <p>화면 오른쪽에 <b>"J 연계 필살!"</b>이 깜빡이면 그때 누르세요. 연계 필살은 게이지 50%, R 필살기는 100%를 써요.</p></section>
   <section><h3>방어 · 기타</h3><dl>
@@ -214,6 +216,7 @@ kbd.t{background:rgba(255,255,255,.12);color:#fff;box-shadow:none;border:1px sol
    <dt><kbd class="t">사격</kbd></dt><dd>사격</dd>
    <dt><kbd class="t">부스트</kbd></dt><dd>탭 = 스텝 · 길게 = 부스트 · 맞는 중 탭 = 버스트 탈출 (게이지 30%)</dd>
    <dt><kbd class="t">가드</kbd></dt><dd>누르는 동안 가드</dd>
+   <dt><kbd class="t">회피</kbd></dt><dd>조이스틱 방향으로 회피 기동 · 공격 직전에 쓰면 저스트 회피 → 근접으로 카운터</dd>
    <dt><kbd class="t">점프</kbd></dt><dd>점프 · 공중에서 한 번 더</dd>
    <dt><kbd class="t">스킬</kbd></dt><dd>기체별 스킬 · 연격이 맞은 직후 누르면 캔슬</dd>
    <dt><kbd class="t">필살</kbd></dt><dd>게이지가 차면 화면 가운데에 나타나요</dd></dl></section>
@@ -264,6 +267,7 @@ kbd.t{background:rgba(255,255,255,.12);color:#fff;box-shadow:none;border:1px sol
  <button class="tb" data-k="ranged" style="right:112px;bottom:136px">사격</button>
  <button class="tb" data-k="dash" style="right:196px;bottom:34px">부스트</button>
  <button class="tb" data-k="guard" style="right:190px;bottom:118px">가드</button>
+ <button class="tb" data-k="evade" style="right:276px;bottom:60px">회피</button>
  <button class="tb" data-k="jump" style="right:20px;bottom:40px">점프</button>
  <button class="tb" data-k="skill" style="right:30px;bottom:124px">스킬</button>
  <button class="tb ult" id="tult" data-k="ult" style="left:50%;bottom:64px;transform:translateX(-50%)">필살</button>
@@ -673,6 +677,7 @@ function targetPose(m,t){
  if(m.land>0&&!a){const k=m.land/.25;p.hy=-4.5*k;p.kn=[1.5*k,1.2*k];p.th=[-.9*k,-.5*k];p.tx=.4*k;p.sx=[.5*k,.4*k];p.sz=[.6*k,-.6*k]}
  if(m.guard){p.sx=[-1.25,-1.25];p.sz=[-.35,.35];p.e=[-1.6,-1.6];p.tx=.15;p.hy=-1.8;p.th=[-.5,-.35];p.kn=[.9,.8]}
  if(m.stun>0&&!m.guard){p.tx=-.35-.35*m.flash;p.ty=.15*Math.sin(t*20);p.sx=[.6,-.5];p.sz=[.6,-.6];p.hy=-1}
+ if(m.evade){p.hy=-3.5;p.tx=.55;p.th=[-1.1,-1];p.kn=[1.7,1.6];p.sx=[-.6,-.6];p.sz=[.5,-.5];p.e=[-1.8,-1.8];p.ty=0;p.hry=0}
  if(m.posing>0){p.sx=[.1,-2.6];p.sz=[.15,-.2];p.e=[-.3,-.4];p.tx=-.08;p.ty=.25;p.th=[-.35,.25];p.kn=[.3,.5];p.hy=-.8}
  if(a){
   const w=a.wind/a.dur,ph=u<w?0:u<w+.32?1:2,rec=ph===2?Math.min(1,(u-w-.32)/Math.max(.01,1-w-.32)):0;
@@ -742,6 +747,7 @@ function pickTarget(m){
 /* ---- damage ---- */
 function partsWorld(m,fn){m.rig.root.updateMatrixWorld(true);for(const P of m.rig.parts)fn(P,P.ms.matrixWorld)}
 function hit(att,t,dmg,o={}){
+ if(!t.ko&&t.evade&&t.evade.t<EVJ)justEvade(t,att);
  if(t.ko||t.iframe>0)return false;
  const now=performance.now()/1000,front=adiff(t.face,angTo(t,att))<1.3;
  const hp=new THREE.Vector3(t.x,t.y+20+Math.random()*14,t.z);
@@ -766,12 +772,26 @@ function hit(att,t,dmg,o={}){
  return true;
 }
 const wp=new THREE.Vector3();
-const CAP=7,BURST=30;
+const CAP=7,BURST=30,EVJ=.2,EVC=16;
+let slowT=0;
+function startEvade(m){let mx=m.inp.mx,mz=m.inp.mz;const back=mz<-.5&&Math.abs(mx)<.4;
+ let dir=Math.abs(mx)>.2?Math.sign(mx):(m.evDir=-(m.evDir||-1));
+ m.act=null;m.guard=false;m.boost=false;m.dashT=0;m.en-=EVC;m.enCD=.45;m.evCD=.5;m.iframe=Math.max(m.iframe,.34);
+ m.evade={t:0,dur:back?.34:.36,dir,back:back?1:0};
+ burst(m.x,m.y+20,m.z,14,30,CYAN,.3,1);fxA('ring',{x:m.x,y:m.y+.8,z:m.z,s0:3,s1:20,life:.25,col:CYAN,rx:-Math.PI/2})}
+function justEvade(m,att){const e=m.evade;if(e.just)return;e.just=1;m.counter=.9;m.cTgt=att;
+ m.en=Math.min(100,m.en+EVC+10);m.gauge=Math.min(100,m.gauge+10);
+ fxA('ring',{x:m.x,y:m.y+22,z:m.z,s0:4,s1:44,life:.4,col:CYAN,bill:1});fxA('sph',{x:m.x,y:m.y+22,z:m.z,s0:3,s1:16,life:.2,col:WHITE});burst(m.x,m.y+22,m.z,30,60,CYAN,.45,1.1);
+ if(m.isP||m.remote||att.isP||att.remote){banner('저스트 회피!<small>'+(m.isP||m.remote?'지금 J = 카운터':'')+'</small>',.6);if(!NET.on)slowT=.45;if(m.isP)flashScreen(.25,'#bfefff')}}
+function counterAtk(m){const t=m.cTgt&&!m.cTgt.ko?m.cTgt:m.target;m.counter=0;if(!t||t.ko)return false;
+ const[fx,fz]=fwd(t.face);burst(m.x,m.y+24,m.z,20,40,CYAN,.3);m.x=t.x-fx*12;m.z=t.z-fz*12;m.y=t.y;m.face=angTo(m,t);m.target=t;
+ burst(m.x,m.y+24,m.z,24,50,CYAN,.35);t.stun=Math.max(t.stun,.35);t.act=null;
+ startAct(m,'melee',.34,{step:1,wind:.05,cnt:1});if(m.isP||m.remote)banner('카운터!',.5);return true}
 function breakaway(t,att,burstB){t.stun=0;t.cHits=0;t.iframe=.6;t.vy=Math.max(t.vy,t.y>0?20:0);t.act=null;
  const[fx,fz]=fwd(angTo(att,t));t.kx+=fx*45;t.kz+=fz*45;
  for(const e of enemies(t))if(dist(t,e)<(burstB?34:22)){const[ux,uz]=fwd(angTo(t,e));e.kx+=ux*(burstB?70:40);e.kz+=uz*(burstB?70:40);if(burstB){e.stun=Math.max(e.stun,.45);e.act=null}}
  burst(t.x,t.y+22,t.z,40,70,CYAN,.4,1.2);fxA('ring',{x:t.x,y:t.y+22,z:t.z,s0:4,s1:burstB?52:34,life:.35,col:CYAN,bill:1});fxA('sph',{x:t.x,y:t.y+22,z:t.z,s0:3,s1:burstB?22:14,life:.22,col:WHITE});
- if(t.isP||att.isP||t.remote||att.remote)banner(burstB?'버스트 탈출!':'콤보 탈출',.5,true)}
+ if(t.isP||att.isP||t.remote||att.remote)banner(burstB?'버스트 탈출!':'콤보 탈출',.5)}
 function chip(t,hp,n){
  partsWorld(t,(P,mw)=>{if(n<=0)return;
   for(let tries=0;tries<40&&n>0;tries++){const i=Math.random()*P.sol.length|0,q=P.sol[i];if(!q||q.gone)continue;
@@ -803,6 +823,9 @@ function doInput(m,dt){
   const lh=m.lastHit,rushed=lh&&lh.act&&lh.act.type==='rush'&&lh.act.tg===m;
   if(p.dash&&m.gauge>=BURST&&!rushed&&m.hp>0){m.gauge-=BURST;breakaway(m,lh||m,true)}
   return}
+ if(p.evade&&!m.evade&&(m.evCD||0)<=0&&m.en>=EVC&&m.oh<=0&&(!m.act||m.act.type==='shoot'||(m.act.type==='melee'&&!m.act.appr&&m.act.t>m.act.wind+.04))){startEvade(m);return}
+ if(p.melee&&m.counter>0){m.evade=null;if(counterAtk(m))return}
+ if(m.evade)return;
  const wantB=!!m.inp.boost&&!m.act&&!m.inp.guard&&m.oh<=0&&m.en>0;
  if(wantB&&!m.boost){m.en-=5;burst(m.x,m.y+8,m.z,12,26,WHITE,.25)}
  m.boost=wantB;
@@ -852,7 +875,7 @@ function runAct(m,dt){
   if(at(a.wind)){const S=a.step,n0=Object.keys(a.hitDone).length;slashFx(m,22+S*2,S>=2?WHITE:YEL,S>=2?2:S?-1:1);slashArc(m,S);
    if(S===2)m.vy=Math.max(m.vy,46);
    if(S===3){fxA('ring',{x:m.x+fx*12,y:.8,z:m.z+fz*12,s0:3,s1:30,life:.35,col:YEL,rx:-Math.PI/2});shake=Math.max(shake,.5)}
-   meleeHit(m,18,1.25,[60,60,55,95][S],{kb:[10,10,4,55][S],stun:[.3,.3,.7,.6][S],launch:S===2?62:0,spike:S===3?90:0,air:S>=2});
+   meleeHit(m,18,1.25,[60,60,55,95][S]*(a.cnt?1.5:1),{kb:[10,10,4,55][S],stun:[.3,.3,.7,.6][S],launch:S===2?62:0,spike:S===3?90:0,air:S>=2});
    if(Object.keys(a.hitDone).length>n0)m.chain=(S===0?0:m.chain||0)+1;else if(S===0)m.chain=0}
   if(a.t>=a.dur){if(a.queued==='rush')startRush(m);else if(a.queued&&a.step<3&&(a.step===0||Object.keys(a.hitDone).length||!m.target||dist(m,m.target)>20))startAct(m,'melee',[.34,.34,.42,.5][a.step+1],{step:a.step+1,wind:[.11,.11,.13,.18][a.step+1]});else{m.act=null;m.recov=a.step>=3?.45:Object.keys(a.hitDone).length?.12:.3}}
  }else if(a.type==='lunge'){
@@ -901,8 +924,9 @@ function think(m,dt){
  if(d>pref+30&&m.en>35&&Math.random()<.75)ai.boostT=.5+Math.random()*.9;else if(m.en>60&&Math.random()<.15*D.aggr)ai.boostT=.35+Math.random()*.4;
  if(Math.random()<.2)ai.side*=-1;
  m.inp.mz=d>pref+8?1:d<pref-8?-1:0;m.inp.mx=ai.side*(Math.random()<.7?1:0);
- if(t.act&&(t.act.type==='melee'||t.act.type==='lunge')&&d<22&&Math.random()<D.guard)ai.guardT=.45;
- for(const p of proj)if(p.o.team!==m.team&&Math.hypot(p.x-m.x,p.z-m.z)<40&&Math.random()<D.dodge){m.press.dash=1;m.inp.mx=ai.side;break}
+ if(t.act&&(t.act.type==='melee'||t.act.type==='lunge')&&d<22){const r0=Math.random();if(r0<D.dodge*.8&&m.en>=EVC){m.press.evade=1;m.inp.mx=ai.side;return}if(r0<D.dodge*.8+D.guard)ai.guardT=.45}
+ if(m.counter>0){m.press.melee=1;return}
+ for(const p of proj)if(p.o.team!==m.team&&Math.hypot(p.x-m.x,p.z-m.z)<40&&Math.random()<D.dodge){if(m.en>=EVC&&Math.random()<.5)m.press.evade=1;else m.press.dash=1;m.inp.mx=ai.side;break}
  if(ai.guardT>0)return;
  const r=Math.random();
  if(m.gauge>=100&&((m.role==='melee'||m.role==='heavy')?d<26:d<120)&&r<.6){m.press.ult=1;return}
@@ -926,7 +950,14 @@ function step(dt){
   else if((m.free=(m.free||0)+dt)>.3)m.cHits=0;
   if(m.target&&!(m.act&&m.act.type==='spin'))m.face=angTo(m,m.target);
   let vx=0,vz=0;
-  if(m.dashT>0){m.dashT-=dt;vx=m.dvx;vz=m.dvz;if(Math.random()<.5)spawn({x:m.x,y:m.y+20,z:m.z,col:WHITE,life:.15,s:1})}
+  if(m.evCD>0)m.evCD-=dt;if(m.counter>0)m.counter-=dt;
+  if(m.evade){const e=m.evade;e.t+=dt;const u=Math.min(1,e.t/e.dur),k=1-u*u;
+   const[fx,fz]=fwd(m.face),[rx,rz]=rgt(m.face);
+   if(e.back){vx=-fx*230*k;vz=-fz*230*k;if(e.t<dt*1.5&&m.y<=0)m.vy=34}
+   else{vx=(rx*e.dir*250-fx*40)*k;vz=(rz*e.dir*250-fz*40)*k}
+   m.vx=vx;m.vz=vz;spawn({x:m.x,y:m.y+10+Math.random()*28,z:m.z,col:CYAN,life:.25,s:1.2});
+   if(e.t>=e.dur)m.evade=null}
+  else if(m.dashT>0){m.dashT-=dt;vx=m.dvx;vz=m.dvz;if(Math.random()<.5)spawn({x:m.x,y:m.y+20,z:m.z,col:WHITE,life:.15,s:1})}
   else if(m.stun<=0&&state==='fight'&&(!m.act||m.act.type==='shoot')){
    let mx=m.inp.mx,mz=m.inp.mz,l=Math.hypot(mx,mz);
    if(m.boost&&l<=.05){mx=0;mz=1;l=1}
@@ -945,7 +976,7 @@ function step(dt){
  for(let i=0;i<mechs.length;i++)for(let j=i+1;j<mechs.length;j++){const a=mechs[i],b=mechs[j];if(a.ko||b.ko)continue;
   const dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz)||.01;if(d<11){const p=(11-d)/2;a.x-=dx/d*p;a.z-=dz/d*p;b.x+=dx/d*p;b.z+=dz/d*p}}
  for(const p of proj){p.x+=p.vx*dt;p.z+=p.vz*dt;p.life-=dt;if(Math.hypot(p.x,p.z)>R+20)p.life=0;
-  for(const e of mechs){if(e.ko||e.team===p.o.team||p.life<=0)continue;if(Math.hypot(e.x-p.x,e.z-p.z)<6.5&&p.y>e.y&&p.y<e.y+44&&e.iframe<=0){hit(p.o,e,p.dmg,{kb:8,stun:.2});p.life=0}}}
+  for(const e of mechs){if(e.ko||e.team===p.o.team||p.life<=0)continue;if(Math.hypot(e.x-p.x,e.z-p.z)<6.5&&p.y>e.y&&p.y<e.y+44){if(e.iframe<=0){hit(p.o,e,p.dmg,{kb:8,stun:.2});p.life=0}else if(e.evade&&e.evade.t<EVJ)justEvade(e,p.o)}}}
  proj=proj.filter(p=>p.life>0);
  if(state==='fight'){const aA=mechs.some(m=>!m.team&&!m.ko),aB=mechs.some(m=>m.team&&!m.ko);if(!aA||!aB)endRound(false)}
 }
@@ -966,7 +997,7 @@ function go(name){
 function placeAll(){
  const A=mechs.filter(m=>!m.team),Bm=mechs.filter(m=>m.team);
  A.forEach((m,i)=>Object.assign(m,{x:(i-(A.length-1)/2)*30,z:-80}));Bm.forEach((m,i)=>Object.assign(m,{x:-(i-(Bm.length-1)/2)*30,z:80}));
- for(const m of mechs){Object.assign(m,{y:0,vy:0,vx:0,vz:0,kx:0,kz:0,hp:m.hpMax,en:100,ammo:ammoMax(m),reload:0,act:null,stun:0,guard:false,dashT:0,iframe:0,ko:false,target:null,lastHit:null,flash:0,boost:false,oh:0,land:0,boostAmt:0,airJ:0,cHits:0,recov:0,free:0});
+ for(const m of mechs){Object.assign(m,{y:0,vy:0,vx:0,vz:0,kx:0,kz:0,hp:m.hpMax,en:100,ammo:ammoMax(m),reload:0,act:null,stun:0,guard:false,dashT:0,iframe:0,ko:false,target:null,lastHit:null,flash:0,boost:false,oh:0,land:0,boostAmt:0,airJ:0,cHits:0,recov:0,free:0,evade:null,evCD:0,counter:0});
   m.face=m.team?Math.PI:0;for(const P of m.rig.parts){P.sol.forEach(q=>q.gone=false);P.put()}m.rig.root.visible=true;m.ringM.visible=true}
  proj=[];beams.forEach(b=>b.visible=false);
 }
@@ -1004,7 +1035,7 @@ function setPause(on){if(screen!=='fight'&&screen!=='pause')return;paused=on;scr
 
 /* ================= input ================= */
 const keys={};
-const KMAP={KeyJ:'melee',KeyK:'ranged',ShiftLeft:'dash',ShiftRight:'dash',Space:'jump',KeyE:'skill',KeyR:'ult',Tab:'target',KeyF:'cmd'};
+const KMAP={KeyJ:'melee',KeyK:'ranged',ShiftLeft:'dash',ShiftRight:'dash',Space:'jump',KeyE:'skill',KeyR:'ult',Tab:'target',KeyF:'cmd',KeyL:'evade',KeyC:'evade'};
 let shiftT=0,guardHold=false;
 addEventListener('keydown',e=>{
  if(e.target&&e.target.tagName==='INPUT')return;
@@ -1100,7 +1131,7 @@ function onNet(d){if(!d||!d.t)return;switch(d.t){
 const R2=v=>Math.round(v*100)/100;
 function sendSnap(){netSend({t:'s',st:state,stT:R2(stT),cl:R2(clock),rd:round,w:wins,sk:R2(shake),ac:allyCmd,
  m:mechs.map(m=>[R2(m.x),R2(m.y),R2(m.z),R2(m.face),R2(m.vx),R2(m.vz),R2(m.vy),Math.round(m.hp),Math.round(m.en),Math.round(m.gauge),m.ammo,R2(m.reload),R2(m.stun),m.guard?1:0,m.boost?1:0,R2(m.dashT),R2(m.flash),m.ko?1:0,R2(m.ph),R2(m.land),R2(m.oh),R2(m.posing),R2(m.boostAmt),
-  m.act?[m.act.type,R2(m.act.t),m.act.dur,m.act.wind,m.act.step||0,m.act.appr?1:0,m.act.tg?mechs.indexOf(m.act.tg):-1]:0,m.target?mechs.indexOf(m.target):-1]),
+  m.act?[m.act.type,R2(m.act.t),m.act.dur,m.act.wind,m.act.step||0,m.act.appr?1:0,m.act.tg?mechs.indexOf(m.act.tg):-1]:0,m.target?mechs.indexOf(m.target):-1,m.evade?[R2(m.evade.t),m.evade.dur,m.evade.dir,m.evade.back]:0]),
  p:proj.map(p=>[R2(p.x),R2(p.y),R2(p.z),R2(p.vx),R2(p.vz),p.o.team,p.big?1:0]),
  b:beams.map(b=>b.visible?[R2(b.position.x),R2(b.position.y),R2(b.position.z),R2(b.rotation.y),R2(b.scale.x),R2(b.scale.z)]:0),e:NET.ev});NET.ev=[]}
 const SWAP={'#ffd21a':'#ff4d4d','#ff4d4d':'#ffd21a','#ffe680':'#ff8a7a','#ff8a7a':'#ffe680'},colC={};
@@ -1122,7 +1153,7 @@ function applySnap(s){
   const oh0=m.oh;m.vx=a[4];m.vz=a[5];m.vy=a[6];m.hp=a[7];m.en=a[8];m.gauge=a[9];m.ammo=a[10];m.reload=a[11];m.stun=a[12];m.guard=!!a[13];m.boost=!!a[14];m.dashT=a[15];m.flash=Math.max(m.flash,a[16]);
   m.ph=a[18];m.land=a[19];m.oh=a[20];m.posing=a[21];m.boostAmt=a[22];
   const ac=a[23];if(ac){if(!m.act||m.act.type!==ac[0]||m.act.step!==ac[4])m.act={hitDone:{}};Object.assign(m.act,{type:ac[0],t:ac[1],dur:ac[2],wind:ac[3],step:ac[4],appr:!!ac[5],tg:ac[6]>=0?mechs[ac[6]]:null})}else m.act=null;
-  m.target=a[24]>=0?mechs[a[24]]:null;if(m.isP&&m.oh>0&&oh0<=0)banner('오버히트',.7,true);
+  m.target=a[24]>=0?mechs[a[24]]:null;m.evade=a[25]?{t:a[25][0],dur:a[25][1],dir:a[25][2],back:a[25][3]}:null;if(m.isP&&m.oh>0&&oh0<=0)banner('오버히트',.7,true);
   if(a[17]&&!m.ko){NET.mute++;koMech0(m);NET.mute--}});
  proj=s.p.map(p=>({x:p[0],y:p[1],z:p[2],vx:p[3],vz:p[4],o:{team:p[5]},big:!!p[6],life:1}));
  s.b.forEach((b,i)=>{const B=beams[i];if(!b){B.visible=false;return}B.visible=true;B.position.set(b[0],b[1],b[2]);B.rotation.set(0,b[3],0);B.scale.set(b[4],b[4],b[5])});
@@ -1166,7 +1197,7 @@ addEventListener('pointerup',e=>{if(selDrag&&screen==='sel'){const dx=e.clientX-
 let rushCam=null;const fxV=new THREE.Vector3(),TRAILY=new THREE.Color('#ffe680'),TRAILR=new THREE.Color('#ff8a7a');
 const camT=new THREE.Vector3(0,20,0),camP=new THREE.Vector3(0,90,-160),tmpV=new THREE.Vector3();
 function drawArena(dt,t){
- for(const m of mechs){const g=m.rig.root;g.position.set(m.x,m.y,m.z);g.rotation.y=m.face;applyPose(m,dt,t);
+ for(const m of mechs){const g=m.rig.root;g.position.set(m.x,m.y,m.z);{const e=m.evade,u=e?Math.min(1,e.t/e.dur):0,ez=u*u*(3-2*u);g.rotation.y=m.face+(e&&!e.back?e.dir*-6.283*ez:0);g.rotation.x=e&&e.back?-6.283*ez:0;g.rotation.z=e&&!e.back?e.dir*.35*Math.sin(Math.PI*u):0;if(e&&e.back)g.position.y+=14*Math.sin(Math.PI*u)}applyPose(m,dt,t);
   if(!m.ko&&dt>0){g.updateMatrixWorld(true);const J=m.rig.J;
    if(m.boostAmt>.3){for(const [jn,lx,ly,lz,sz] of [['torso',3,9,-6.8,1.6],['torso',-3,9,-6.8,1.6],['shL',0,-14,-1.5,1.1],['shR',0,-14,-1.5,1.1]]){fxV.set(lx,ly,lz);J[jn].localToWorld(fxV);
      spawn({x:fxV.x,y:fxV.y,z:fxV.z,vx:-m.vx*.5+(Math.random()-.5)*12,vy:-6+(Math.random()-.5)*10,vz:-m.vz*.5+(Math.random()-.5)*12,col:Math.random()<.5?WHITE:YEL,life:.22,s:sz})}
@@ -1242,7 +1273,7 @@ function loop(now){
   if(state==='ko'){stT+=dt;if(stT>2.8){if(wins[0]>=2||wins[1]>=2)endMatch();else{round++;startRound()}}}
   playerInput();
   if(NET.on&&NET.host&&mechs.length){NET.sendT+=dt;if(NET.sendT>=1/30){NET.sendT=0;sendSnap()}}
-  if(hitStop>0){hitStop-=dt;dt*=.15}
+  if(hitStop>0){hitStop-=dt;dt*=.15}else if(slowT>0){slowT-=dt;dt*=.35}
   acc+=dt;while(acc>=1/60){step(1/60);acc-=1/60}
  }
  drawArena(paused?0:dt,t);ren.render(arena,cam);
