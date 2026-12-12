@@ -190,7 +190,9 @@ kbd.t{background:rgba(255,255,255,.12);color:#fff;box-shadow:none;border:1px sol
   <section><h3>연속기 · 연계 필살</h3><dl>
    <dt><kbd>J</kbd><kbd>J</kbd><kbd>J</kbd><kbd>J</kbd></dt><dd>4연격: 베기 → 훅 → 올려베기(띄우기) → 내려찍기</dd>
    <dt>4연격 후 <kbd>J</kbd></dt><dd><b>연계 필살</b> — 4타가 모두 맞고 노란 게이지가 절반(흰 선) 이상이면 발동. 9연타 난무 후 마무리 일격</dd>
-   <dt>연격 중 <kbd>E</kbd> / <kbd>R</kbd></dt><dd>캔슬 — 공격이 맞은 직후 스킬·필살기로 바로 이어가기</dd></dl>
+   <dt>연격 중 <kbd>E</kbd> / <kbd>R</kbd></dt><dd>캔슬 — 공격이 맞은 직후 스킬·필살기로 바로 이어가기</dd>
+   <dt>맞는 중 <kbd>Shift</kbd></dt><dd><b>버스트 탈출</b> — 게이지 30%로 콤보를 끊고 주변 적을 밀쳐냄 (연계 필살 중엔 불가)</dd>
+   <dt>콤보 제한</dt><dd>연속으로 맞을수록 경직·피해가 줄고, 7타째엔 자동으로 튕겨나가요</dd></dl>
    <p>화면 오른쪽에 <b>"J 연계 필살!"</b>이 깜빡이면 그때 누르세요. 연계 필살은 게이지 50%, R 필살기는 100%를 써요.</p></section>
   <section><h3>방어 · 기타</h3><dl>
    <dt><kbd>Q</kbd> 누르는 동안</dt><dd>가드 — 정면 공격 피해 80% 감소</dd>
@@ -210,7 +212,7 @@ kbd.t{background:rgba(255,255,255,.12);color:#fff;box-shadow:none;border:1px sol
   <section><h3>오른손</h3><dl>
    <dt><kbd class="t">근접</kbd></dt><dd>4번 연타 = 4연격 · 이어서 한 번 더 = 연계 필살 (게이지 50%)</dd>
    <dt><kbd class="t">사격</kbd></dt><dd>사격</dd>
-   <dt><kbd class="t">부스트</kbd></dt><dd>탭 = 스텝 · 길게 = 부스트</dd>
+   <dt><kbd class="t">부스트</kbd></dt><dd>탭 = 스텝 · 길게 = 부스트 · 맞는 중 탭 = 버스트 탈출 (게이지 30%)</dd>
    <dt><kbd class="t">가드</kbd></dt><dd>누르는 동안 가드</dd>
    <dt><kbd class="t">점프</kbd></dt><dd>점프 · 공중에서 한 번 더</dd>
    <dt><kbd class="t">스킬</kbd></dt><dd>기체별 스킬 · 연격이 맞은 직후 누르면 캔슬</dd>
@@ -747,18 +749,29 @@ function hit(att,t,dmg,o={}){
   if(now-t.guardT<.15){att.stun=Math.max(att.stun,.55);att.act=null;t.gauge=Math.min(100,t.gauge+10);burst(hp.x,hp.y,hp.z,30,60,CYAN,.3,1);fxA('ring',{x:hp.x,y:hp.y,z:hp.z,s0:3,s1:34,life:.32,col:CYAN,bill:1});fxA('sph',{x:hp.x,y:hp.y,z:hp.z,s0:2,s1:12,life:.16,col:WHITE});hitStop=Math.max(hitStop,.14);if(att.isP||t.isP){flashScreen(.3,'#bfefff');dmgNum(hp,'JUST GUARD',1,'#7fd8ff')}return false}
   dmg*=.2;t.en-=10;burst(hp.x,hp.y,hp.z,16,40,CYAN,.25);fxA('ring',{x:hp.x,y:hp.y,z:hp.z,s0:2,s1:14,life:.18,col:CYAN,bill:1});
   if(t.en<=0){t.en=0;t.guard=false;t.stun=1.5;banner('가드 브레이크',.6);fxA('sph',{x:hp.x,y:hp.y,z:hp.z,s0:3,s1:20,life:.25,col:CYAN});burst(hp.x,hp.y,hp.z,40,90,CYAN,.4,1.2)}
- }else{t.stun=Math.max(t.stun,o.stun||.28);t.act=null;t.dashT=0;t.boost=false}
+ }else{const rush=att.act&&att.act.type==='rush';
+  if(!rush){t.cHits=(t.cHits||0)+1;const k=t.cHits-1;dmg*=Math.max(.45,1-k*.1);
+   if(t.cHits>=CAP)t.brk=1;else t.stun=Math.max(t.stun,(o.stun||.28)*Math.max(.45,1-k*.12))}
+  else t.stun=Math.max(t.stun,o.stun||.28);
+  t.act=null;t.dashT=0;t.boost=false}
  if(t.lastHit&&t.lastHit!==att&&now-t.lastHitT<.5)dmg*=.8;
  t.lastHit=att;t.lastHitT=now;
  dmg=Math.round(dmg*att.atk);t.hp-=dmg;
- if(!(att.act&&att.act.type==='rush'))att.gauge=Math.min(100,att.gauge+8);t.gauge=Math.min(100,t.gauge+5);
+ if(!(att.act&&att.act.type==='rush'))att.gauge=Math.min(100,att.gauge+6);t.gauge=Math.min(100,t.gauge+7);
  const[fx,fz]=fwd(angTo(att,t)),kb=o.kb===0?0:o.kb||14;t.kx+=fx*kb;t.kz+=fz*kb;
  if(!t.guard||o.guard===false){if(o.launch)t.vy=o.launch;if(o.spike&&t.y>3)t.vy=-o.spike}
  t.flash=1;const cn=4+Math.floor(dmg/30);rec(['hit',hp.x,hp.y,hp.z,dmg,mechs.indexOf(att),mechs.indexOf(t),cn]);NET.mute++;try{chip(t,hp,cn);impact(hp,dmg,att,t)}finally{NET.mute--}
  if(t.hp<=0){t.hp=0;koMech(t)}
+ if(t.brk){t.brk=0;if(!t.ko)breakaway(t,att)}
  return true;
 }
 const wp=new THREE.Vector3();
+const CAP=7,BURST=30;
+function breakaway(t,att,burstB){t.stun=0;t.cHits=0;t.iframe=.6;t.vy=Math.max(t.vy,t.y>0?20:0);t.act=null;
+ const[fx,fz]=fwd(angTo(att,t));t.kx+=fx*45;t.kz+=fz*45;
+ for(const e of enemies(t))if(dist(t,e)<(burstB?34:22)){const[ux,uz]=fwd(angTo(t,e));e.kx+=ux*(burstB?70:40);e.kz+=uz*(burstB?70:40);if(burstB){e.stun=Math.max(e.stun,.45);e.act=null}}
+ burst(t.x,t.y+22,t.z,40,70,CYAN,.4,1.2);fxA('ring',{x:t.x,y:t.y+22,z:t.z,s0:4,s1:burstB?52:34,life:.35,col:CYAN,bill:1});fxA('sph',{x:t.x,y:t.y+22,z:t.z,s0:3,s1:burstB?22:14,life:.22,col:WHITE});
+ if(t.isP||att.isP||t.remote||att.remote)banner(burstB?'버스트 탈출!':'콤보 탈출',.5,true)}
 function chip(t,hp,n){
  partsWorld(t,(P,mw)=>{if(n<=0)return;
   for(let tries=0;tries<40&&n>0;tries++){const i=Math.random()*P.sol.length|0,q=P.sol[i];if(!q||q.gone)continue;
@@ -786,7 +799,10 @@ function doInput(m,dt){
  if(m.reload>0){m.reload-=dt;if(m.reload<=0)m.ammo=ammoMax(m)}
  if(m.oh>0){m.oh-=dt;m.en=Math.min(100,m.en+42*dt)}
  else if(!m.boost&&m.dashT<=0){m.enCD-=dt;if(m.enCD<=0)m.en=Math.min(100,m.en+(m.y>0?8:(m.guard||m.act)?12:36)*dt)}
- if(m.stun>0){m.guard=false;m.boost=false;return}
+ if(m.stun>0){m.guard=false;m.boost=false;
+  const lh=m.lastHit,rushed=lh&&lh.act&&lh.act.type==='rush'&&lh.act.tg===m;
+  if(p.dash&&m.gauge>=BURST&&!rushed&&m.hp>0){m.gauge-=BURST;breakaway(m,lh||m,true)}
+  return}
  const wantB=!!m.inp.boost&&!m.act&&!m.inp.guard&&m.oh<=0&&m.en>0;
  if(wantB&&!m.boost){m.en-=5;burst(m.x,m.y+8,m.z,12,26,WHITE,.25)}
  m.boost=wantB;
@@ -812,7 +828,7 @@ function doInput(m,dt){
    else if(m.role==='heavy')startAct(m,'quake',.62);
    else if(m.target){const t=m.target,[fx,fz]=fwd(t.face);burst(m.x,m.y+24,m.z,20,30,YEL,.3);m.x=t.x-fx*15;m.z=t.z-fz*15;m.iframe=.3;m.face=angTo(m,t);burst(m.x,m.y+24,m.z,20,30,YEL,.3)}
    return}}
- if(p.melee){const d=m.target?dist(m,m.target):99,appr=d>17&&d<80&&m.en>=8&&m.oh<=0;if(appr){m.en-=8;m.enCD=.45}startAct(m,'melee',.34,{step:0,wind:.11,appr});return}
+ if(p.melee&&(m.recov||0)<=0){const d=m.target?dist(m,m.target):99,appr=d>17&&d<80&&m.en>=8&&m.oh<=0;if(appr){m.en-=8;m.enCD=.45}startAct(m,'melee',.34,{step:0,wind:.11,appr});return}
  if(p.ranged&&m.ammo>0){m.ammo--;fire(m,m.face,m.role==='ranged'?190:160,m.role==='ranged'?42:34);startAct(m,'shoot',.26);if(!m.ammo)m.reload=3}
 }
 const RUSHN={melee:'폭풍 난무',ranged:'영거리 연사',heavy:'대지 분쇄',mobile:'잔상 연격'};
@@ -838,7 +854,7 @@ function runAct(m,dt){
    if(S===3){fxA('ring',{x:m.x+fx*12,y:.8,z:m.z+fz*12,s0:3,s1:30,life:.35,col:YEL,rx:-Math.PI/2});shake=Math.max(shake,.5)}
    meleeHit(m,18,1.25,[60,60,55,95][S],{kb:[10,10,4,55][S],stun:[.3,.3,.7,.6][S],launch:S===2?62:0,spike:S===3?90:0,air:S>=2});
    if(Object.keys(a.hitDone).length>n0)m.chain=(S===0?0:m.chain||0)+1;else if(S===0)m.chain=0}
-  if(a.t>=a.dur){if(a.queued==='rush')startRush(m);else if(a.queued&&a.step<3)startAct(m,'melee',[.34,.34,.42,.5][a.step+1],{step:a.step+1,wind:[.11,.11,.13,.18][a.step+1]});else m.act=null}
+  if(a.t>=a.dur){if(a.queued==='rush')startRush(m);else if(a.queued&&a.step<3&&(a.step===0||Object.keys(a.hitDone).length||!m.target||dist(m,m.target)>20))startAct(m,'melee',[.34,.34,.42,.5][a.step+1],{step:a.step+1,wind:[.11,.11,.13,.18][a.step+1]});else{m.act=null;m.recov=a.step>=3?.45:Object.keys(a.hitDone).length?.12:.3}}
  }else if(a.type==='lunge'){
   if(at(.08)){fxA('arc',{x:m.x,y:m.y+22,z:m.z,s0:8,s1:22,life:.3,col:WHITE,rx:-Math.PI/2,ry:m.face-Math.PI/2});fxA('ring',{x:m.x,y:m.y+22,z:m.z,s0:4,s1:26,life:.25,col:YEL,rx:0,ry:m.face})}
   if(a.t>.08&&a.t<.32){m.x+=fx*200*dt;m.z+=fz*200*dt;spawn({x:m.x,y:m.y+20,z:m.z,col:YEL,life:.2,s:1.2});meleeHit(m,14,1.4,110,{kb:60,stun:.7})}
@@ -868,7 +884,7 @@ function runAct(m,dt){
    slashArc(m,i%2);fxA('sph',{x:t.x,y:t.y+24,z:t.z,s0:2,s1:7,life:.1,col:WHITE});t.iframe=0;hit(m,t,18,{kb:0,stun:.6,guard:false})}
   if(at(1.2)){const[ux,uz]=fwd(angTo(t,m));m.x=t.x+ux*24;m.z=t.z+uz*24;m.face=angTo(m,t);
    fxA('sph',{x:m.x,y:m.y+30,z:m.z,s0:2,s1:14,life:.25,col:YEL});fxA('ring',{x:m.x,y:m.y+30,z:m.z,s0:20,s1:3,life:.22,col:WHITE,bill:1})}
-  if(at(1.42)){t.iframe=0;m.x+=(t.x-m.x)*.45;m.z+=(t.z-m.z)*.45;hit(m,t,140,{kb:95,stun:1.1,guard:false});t.vy=30;
+  if(at(1.42)){t.iframe=0;m.x+=(t.x-m.x)*.45;m.z+=(t.z-m.z)*.45;hit(m,t,140,{kb:95,stun:.7,guard:false});t.vy=30;
    fxA('sph',{x:t.x,y:t.y+22,z:t.z,s0:3,s1:20,life:.25,col:WHITE,a:.8});for(const d of[0,.08,.16])fxA('ring',{x:t.x,y:t.y+22,z:t.z,s0:4,s1:30+d*120,life:.4,col:d?YEL:WHITE,bill:1,delay:d,a:.7});
    fxA('ring',{x:t.x,y:.8,z:t.z,s0:6,s1:70,life:.6,col:YEL,rx:-Math.PI/2});if(m.isP||t.isP)flashScreen(.3,'#fff6d0');shake=2;hitStop=Math.max(hitStop,.3)}
   if(a.t>=a.dur)m.act=null;
@@ -878,6 +894,7 @@ function runAct(m,dt){
 /* ---- AI ---- */
 function think(m,dt){
  const ai=m.ai,D=DIFF[diff],t=m.target;
+ if(m.stun>0&&(m.cHits||0)>=3&&m.gauge>=BURST&&Math.random()<dt*[.6,1.6,3][diff])m.press.dash=1;
  m.inp.guard=ai.guardT>0;ai.guardT-=dt;ai.boostT-=dt;m.inp.boost=ai.boostT>0&&m.en>15;
  ai.t-=dt;if(ai.t>0||!t)return;ai.t=D.react*(.5+Math.random()*.8);
  const d=dist(m,t),pref={melee:12,heavy:13,ranged:80,mobile:50}[m.role];
@@ -904,7 +921,9 @@ function step(dt){
   if(((!m.isP&&!m.remote)||(m.isP&&autoP))&&state==='fight')think(m,dt);
   if(state==='fight')doInput(m,dt);else{m.press={};m.guard=false}
   m.iframe-=dt;m.flash=Math.max(0,m.flash-dt*5);m.posing=Math.max(0,m.posing-dt);
-  if(m.stun>0)m.stun-=dt;
+  if(m.recov>0)m.recov-=dt;
+  if(m.stun>0){m.stun-=dt;m.free=0;if(m.stun<=0&&(m.cHits||0)>=3)m.iframe=Math.max(m.iframe,.3)}
+  else if((m.free=(m.free||0)+dt)>.3)m.cHits=0;
   if(m.target&&!(m.act&&m.act.type==='spin'))m.face=angTo(m,m.target);
   let vx=0,vz=0;
   if(m.dashT>0){m.dashT-=dt;vx=m.dvx;vz=m.dvz;if(Math.random()<.5)spawn({x:m.x,y:m.y+20,z:m.z,col:WHITE,life:.15,s:1})}
@@ -947,7 +966,7 @@ function go(name){
 function placeAll(){
  const A=mechs.filter(m=>!m.team),Bm=mechs.filter(m=>m.team);
  A.forEach((m,i)=>Object.assign(m,{x:(i-(A.length-1)/2)*30,z:-80}));Bm.forEach((m,i)=>Object.assign(m,{x:-(i-(Bm.length-1)/2)*30,z:80}));
- for(const m of mechs){Object.assign(m,{y:0,vy:0,vx:0,vz:0,kx:0,kz:0,hp:m.hpMax,en:100,ammo:ammoMax(m),reload:0,act:null,stun:0,guard:false,dashT:0,iframe:0,ko:false,target:null,lastHit:null,flash:0,boost:false,oh:0,land:0,boostAmt:0,airJ:0});
+ for(const m of mechs){Object.assign(m,{y:0,vy:0,vx:0,vz:0,kx:0,kz:0,hp:m.hpMax,en:100,ammo:ammoMax(m),reload:0,act:null,stun:0,guard:false,dashT:0,iframe:0,ko:false,target:null,lastHit:null,flash:0,boost:false,oh:0,land:0,boostAmt:0,airJ:0,cHits:0,recov:0,free:0});
   m.face=m.team?Math.PI:0;for(const P of m.rig.parts){P.sol.forEach(q=>q.gone=false);P.put()}m.rig.root.visible=true;m.ringM.visible=true}
  proj=[];beams.forEach(b=>b.visible=false);
 }
