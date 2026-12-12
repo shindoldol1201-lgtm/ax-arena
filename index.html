@@ -184,8 +184,8 @@ kbd.t{background:rgba(255,255,255,.12);color:#fff;box-shadow:none;border:1px sol
    <dt><kbd>Space</kbd></dt><dd>점프 · 공중에서 한 번 더</dd>
 </dl></section>
   <section><h3>공격</h3><dl>
-   <dt><kbd>J</kbd> / 좌클릭</dt><dd>근접 — 멀면 부스트 베기로 돌진</dd>
-   <dt><kbd>K</kbd> / 우클릭</dt><dd>사격 — 탄을 다 쓰면 자동 재장전</dd>
+   <dt><kbd>J</kbd> / 좌클릭</dt><dd>공격 — 가까우면 근접(조금 멀면 부스트 베기로 돌진), 멀면 자동으로 사격</dd>
+   <dt><kbd>K</kbd> / 우클릭</dt><dd>사격만 — 가까워도 쏘고 싶을 때 · 탄을 다 쓰면 자동 재장전</dd>
    <dt><kbd>E</kbd></dt><dd>스킬 (기체마다 다름)</dd>
    <dt><kbd>R</kbd></dt><dd>필살기 — 노란 게이지가 가득 찼을 때</dd></dl></section>
   <section><h3>연속기 · 연계 필살</h3><dl>
@@ -212,8 +212,7 @@ kbd.t{background:rgba(255,255,255,.12);color:#fff;box-shadow:none;border:1px sol
  <div class="help" id="helpT" hidden>
   <section><h3>왼손</h3><dl><dt><kbd class="t">조이스틱</kbd></dt><dd>이동</dd></dl></section>
   <section><h3>오른손</h3><dl>
-   <dt><kbd class="t">근접</kbd></dt><dd>4번 연타 = 4연격 · 이어서 한 번 더 = 연계 필살 (게이지 50%)</dd>
-   <dt><kbd class="t">사격</kbd></dt><dd>사격</dd>
+   <dt><kbd class="t">공격</kbd></dt><dd>가까우면 근접, 멀면 사격으로 자동 전환 · 4번 연타 = 4연격 · 이어서 한 번 더 = 연계 필살 (게이지 50%) · 저스트 회피 직후 = 카운터</dd>
    <dt><kbd class="t">회피</kbd></dt><dd>탭 = 조이스틱 방향으로 회피 기동 (공격 직전이면 저스트 회피 → 근접으로 카운터) · 길게 = 부스트 · 맞는 중 탭 = 버스트 탈출 (게이지 30%)</dd>
    <dt><kbd class="t">가드</kbd></dt><dd>누르는 동안 가드</dd>
    <dt><kbd class="t">점프</kbd></dt><dd>점프 · 공중에서 한 번 더</dd>
@@ -261,10 +260,9 @@ kbd.t{background:rgba(255,255,255,.12);color:#fff;box-shadow:none;border:1px sol
 <div id="ban"></div>
 <div class="tc" id="tc">
  <div class="joy" id="joy"><i id="knob"></i></div>
- <button class="tb big" data-k="melee" style="right:96px;bottom:40px">근접</button>
- <button class="tb" data-k="ranged" style="right:112px;bottom:136px">사격</button>
+ <button class="tb big" data-k="atk" style="right:96px;bottom:40px">공격</button>
  <button class="tb" data-k="dash" style="right:196px;bottom:34px">회피</button>
- <button class="tb" data-k="guard" style="right:190px;bottom:118px">가드</button>
+ <button class="tb" data-k="guard" style="right:118px;bottom:138px">가드</button>
  <button class="tb" data-k="jump" style="right:20px;bottom:40px">점프</button>
  <button class="tb" id="tsk" data-k="skill" style="right:30px;bottom:124px">스킬</button>
  <button class="tb" id="ttg" data-k="target" style="right:24px;bottom:200px;width:54px;height:54px" hidden>타깃</button>
@@ -364,6 +362,9 @@ function mechBody(v){
  if(w==='swords')T(s=>{const x=s<0?hx:-hx;B(x,20.6,2,.7,.7,.9,FR);B(x,20.6,2.4,.4,2.2,.3,BK);B(x,20.6,6.4,.28,1,7.6,W2);B(x,21.15,6.4,.3,.12,7.2,GLW)});
  if(w==='broadsword'){B(hx,21.8,.6,.5,1.4,.5,BK);B(hx,20.9,.6,.6,.4,3.2,FR);B(hx,13.6,.6,.5,13.6,2.4,W2);B(hx,13.6,1.85,.52,12.6,.2,GLW);G([hx,6.6,.6],[0,0,Math.PI/4],()=>B(0,0,0,1.2,1.2,2.4,W2))}
  if(w==='hammer'){B(hx,15,1,.6,11,.6,BK);B(hx,9.4,1,3.6,3.4,3.6,FR);B(hx,9.4,2.85,2.4,1,.2,GLW);B(-hx+.6,22.2,.6,.7,6.6,6,W2);B(-hx+1,22.2,.6,.2,2,2,GLW)}
+ if(w==='katana'){B(hx,20.6,1.5,.8,.8,.5,FR);B(hx,20.6,.6,.4,.4,1.6,BK);B(hx,20.7,7.3,.22,.9,10,W2);B(hx,21.2,7.3,.24,.12,9.6,GLW);B(hx,20.5,12.4,.2,.5,.6,W2)}
+ if(w==='pistols')T(s=>{const x=s<0?hx:-hx;B(x,20.4,2.8,.8,1.3,4.6,DK);B(x,19.2,1.5,.7,1.8,.9,DK);B(x,21.2,2.8,.4,.3,3.6,BK);B(x,20.6,5.15,.3,.3,.1,GLW)});
+ if(w==='gatling'){B(hx,20.3,3.4,2.2,2.2,4.6,DK);for(let k=0;k<6;k++)B(hx+Math.cos(k*1.047)*.65,20.3+Math.sin(k*1.047)*.65,8.4,.32,.32,6,BK);B(hx,20.3,11.5,1.6,1.6,.3,GLW);B(hx,22.2,1.4,1.4,1.2,3,FR)}
  if(w==='sniper'){B(hx,20.3,5.8,.9,1.4,15,DK);B(hx,21.6,3,.7,.9,4,BK);B(hx,20.3,13.4,.5,.5,.2,GLW)}
  if(w==='bazooka'){B(hx,37,0,2.2,2.2,12,DK);B(hx,37,6.1,1.6,1.6,.2,GLW);B(hx,35.4,-1,.8,2,1.4,BK)}
  if(w==='lance'){B(-hx,20.6,1.6,3.4,3.4,.6,W2);for(let i=0;i<6;i++)B(-hx,20.6,2.6+i*1.7,2.2-i*.33,2.2-i*.33,1.7,i===5?GLW:W)}
@@ -435,6 +436,37 @@ const ANIMALS=[
  {id:'beetle',c:['#1f6b4f','#58b294','#123326','#0a1410'],wp:'lance',ko:'사슴벌레',code:'AX-12 LUCANUS',eyes:'twin',f(){
    T(s=>{C(s*.9,37,1.6,s*2,38.4,3.8,.32,BK);C(s*2,38.4,3.8,s*1,39.4,5.3,.24,BK);C(s*1.7,38.6,4,s*2.6,39.4,4.2,.14,BK);
     G([s*1.7,31.5,-5.2],[-.15,s*-.12,s*-.06],()=>{B(0,0,0,3.2,9,.8,W);B(s*-1.55,0,.3,.2,8.6,.3,GLW)})})}},
+ {id:'tiger',c:['#e8892a','#f4efe6','#2a2a2e','#151517'],wp:'katana',ko:'호랑이',code:'AX-13 TIGRIS',eyes:'twin',arm:'claws',f(){
+   T(s=>{G([s*1.1,39.2,-.1],[0,0,s*-.3],()=>{B(0,.5,0,1,1.1,.5,W);B(0,.5,.28,.5,.6,.2,BK)});
+    for(let i=0;i<3;i++)G([s*2.4,31.9-i*1.2,2.45],[0,s*-.35,s*.45],()=>B(0,0,0,2.4,.35,.25,BK));
+    for(let i=0;i<2;i++)B(s*2.6,20+i*1.6,1.9,3.2,.3,.2,BK)});
+   G([0,36.8,2],[.1,0,0],()=>{B(0,0,0,1.8,1.1,1.1,W2);B(0,.25,.6,.6,.4,.2,BK)});
+   for(let i=0;i<3;i++)B(0,38.3+i*.0,1.3-i*.9,.3,.2,.5,BK);
+   C(0,22,-3,0,18.5,-7,.55,W);C(0,18.5,-7,0,19.5,-10.5,.45,W);C(0,19.5,-10.5,0,22.5,-12,.38,BK);
+   for(const z of[-5,-8.5])B(0,19.8+(z+5)*.05,z,1.2,1.2,.35,BK)}},
+ {id:'bear',c:['#6b4a32','#d8c3a0','#2d2620','#16120e'],wp:'none',arm:'claws',bulk:1,ko:'곰',code:'AX-14 URSUS',eyes:'visor',sh:1.34,f(){
+   T(s=>{E(s*1.35,39.4,-.3,.75,.75,.4,W);E(s*1.35,39.4,-.05,.4,.4,.2,BK)});
+   G([0,36.7,2],[0,0,0],()=>{B(0,0,0,1.8,1.2,1.4,W2);B(0,.35,.75,.7,.45,.2,BK)});
+   B(0,28,2.35,4.2,3.2,.4,W2);B(0,31.6,-.2,9.6,3.8,5.4,W);B(0,33.9,-.2,8.4,1.2,5,W2);
+   T(s=>{B(s*2.4,26.6,-4.4,2,3.4,1.6,FR);B(s*2.4,24.6,-4.4,1.2,.4,1.2,GLW)})}},
+ {id:'fox',c:['#e0662a','#f7f1e8','#2c2b33','#141318'],wp:'pistols',ko:'여우',code:'AX-15 VULPES',eyes:'twin',fin:false,f(){
+   T(s=>G([s*1.05,39,-.2],[-.1,0,s*-.22],()=>{B(0,1.5,0,1.2,3,.5,W);B(0,1.4,.28,.6,2.2,.2,BK);B(0,3.1,0,.5,.5,.4,W2)}));
+   G([0,36.7,2.1],[.15,0,0],()=>{B(0,0,0,1.3,.9,1.9,W2);B(0,.1,1,.5,.35,.2,BK)});
+   for(const k of[-1,0,1]){C(0,22,-3,k*3,20,-7,.7,W);C(k*3,20,-7,k*4.6,24,-10,.62,W);E(k*4.8,24.8,-10.4,.75,1,.75,W2)}}},
+ {id:'croc',c:['#4d6b3a','#c9c38e','#28331f','#131a0f'],wp:'axe',bulk:1,ko:'악어',code:'AX-16 CROCODYLUS',eyes:'twin',sh:1.2,f(){
+   B(0,36.9,3.1,2.3,.9,3.6,W);B(0,36.1,2.9,2,.4,3.2,W2);B(0,37.45,4.7,1.2,.3,.4,BK);
+   for(let i=0;i<4;i++)T(s=>B(s*.95,36.5,1.8+i*.9,.18,.4,.18,W2));
+   T(s=>B(s*.8,38.6,.8,.6,.5,.6,W));
+   for(let i=0;i<4;i++)B(0,34-i*2,-5.4,.5,1.1,.9,W2);
+   C(0,22,-3,0,16,-8,.95,W);C(0,16,-8,0,9,-10,.65,W);for(let i=0;i<4;i++)B(0,21.3-i*2.6,-4.6-i*1.5,.4,1,.6,W2)}},
+ {id:'cobra',c:['#2f8a7a','#e8d48a','#1d2e33','#0e1619'],wp:'sniper',ko:'코브라',code:'AX-17 NAJA',eyes:'visor',fin:false,f(){
+   G([0,38,-1.3],[-.15,0,0],()=>{B(0,0,0,7,6.4,.5,W);B(0,-.2,.3,3.4,4.4,.2,W2);T(s=>{E(s*1.6,.9,.36,.6,.6,.15,GLW);B(s*3,-1.6,0,1.2,2.6,.48,W2)})});
+   T(s=>B(s*.45,35.9,1.95,.18,.7,.18,W2));
+   C(0,22,-3,0,17,-6,.75,W);C(0,17,-6,3,12,-6,.62,W2);C(3,12,-6,0,8,-4.5,.5,W)}},
+ {id:'hornet',c:['#f0b81e','#3a3a3a','#5a3a10','#151515'],wp:'gatling',ko:'말벌',code:'AX-18 CRABRO',eyes:'big',fin:false,f(){
+   T(s=>{C(s*.6,39,1,s*1.7,41.6,2.6,.15,BK);E(s*1.75,41.7,2.7,.3,.3,.3,GLW);
+    for(const k of[0,1])G([s*2.8,33.5-k*2,-5],[k*.2,s*-.5,s*(.9+k*.35)],()=>B(0,4.5-k,0,.2,9-k*2,3.2-k*.6,W2))});
+   C(0,22,-3,0,17.5,-6.5,1,W);C(0,17.5,-6.5,0,13.5,-6,.5,BK);for(const y of[20.5,18.5])B(0,y,-5,2,.5,2.2,BK)}},
 ];
 let cur=0,CMAP=null;
 
@@ -607,20 +639,20 @@ hangar.add(skyDome('#05070f','#0b1024','#1a2246','#05070f'));
 hangar.add(new THREE.HemisphereLight(0x8090c0,0x101018,.45));
 const spot=new THREE.SpotLight(0xffffff,2.2,260,.42,.55,1);spot.position.set(0,120,0);hangar.add(spot,spot.target);
 const hfill=new THREE.DirectionalLight(0xbfd0ff,.35);hfill.position.set(0,60,0);hangar.add(hfill);
-const LR=100,lineup=[];
+const NA=ANIMALS.length,LR=Math.round(100*Math.max(1,NA/12)),lineup=[];
 {
  const floor=new THREE.Mesh(new THREE.CircleGeometry(220,64),new THREE.MeshStandardMaterial({color:0x14182a,roughness:.85}));floor.rotation.x=-Math.PI/2;hangar.add(floor);
  const grid=new THREE.PolarGridHelper(200,24,10,64,0x2b3460,0x1d2444);grid.position.y=.05;hangar.add(grid);
  shapes=[];stack=[new THREE.Matrix4()];layer='bg';
- for(let k=0;k<12;k++){const a=k/12*Math.PI*2;G([Math.sin(a)*LR,0,Math.cos(a)*LR],[0,a,0],()=>{Y(0,1.5,0,10.5,3,BS);Y(0,3.1,0,9.4,.3,BT);
+ for(let k=0;k<NA;k++){const a=k/NA*Math.PI*2;G([Math.sin(a)*LR,0,Math.cos(a)*LR],[0,a,0],()=>{Y(0,1.5,0,10.5,3,BS);Y(0,3.1,0,9.4,.3,BT);
   for(let j=0;j<16;j++)G([0,0,0],[0,j*Math.PI/8,0],()=>B(0,1.6,10.4,2.6,.6,.5,j%2?GLW:BK));
   B(0,26,34,26,52,2,DK);for(let y=6;y<50;y+=7)B(0,y,32.8,22,.8,.4,GR);B(0,50,32.6,20,1,.5,GLW)})}
- const L=voxelizeShapes([-140,-1,-140],[140,54,140],1.1,c=>PAL[c]);hangar.add(instMesh(L,1.1*.94,false).grp);
- ANIMALS.forEach((a,k)=>{const ang=k/12*Math.PI*2,m=instMesh(mechVox(a),VS*.93,false);m.grp.position.set(Math.sin(ang)*LR,3.2,Math.cos(ang)*LR);m.grp.rotation.y=ang+Math.PI;hangar.add(m.grp);lineup.push({m,ang,spin:0})});
+ const L=voxelizeShapes([-LR-42,-1,-LR-42],[LR+42,54,LR+42],1.1,c=>PAL[c]);hangar.add(instMesh(L,1.1*.94,false).grp);
+ ANIMALS.forEach((a,k)=>{const ang=k/NA*Math.PI*2,m=instMesh(mechVox(a),VS*.93,false);m.grp.position.set(Math.sin(ang)*LR,3.2,Math.cos(ang)*LR);m.grp.rotation.y=ang+Math.PI;hangar.add(m.grp);lineup.push({m,ang,spin:0})});
 }
 
 /* ================= jointed rig ================= */
-const ROLE={deer:'melee',wolf:'melee',lion:'melee',scorpion:'melee',shark:'ranged',owl:'ranged',bat:'ranged',bull:'heavy',rhino:'heavy',beetle:'heavy',eagle:'mobile',rabbit:'mobile'};
+const ROLE={deer:'melee',wolf:'melee',lion:'melee',scorpion:'melee',shark:'ranged',owl:'ranged',bat:'ranged',bull:'heavy',rhino:'heavy',beetle:'heavy',eagle:'mobile',rabbit:'mobile',tiger:'melee',bear:'heavy',fox:'mobile',croc:'heavy',cobra:'ranged',hornet:'mobile'};
 const POLE=new Set(['glaive','spear','scythe','axe']);
 function buildRig(a){
  const L=mechVox(a),sh=a.sh||1,ax=6.9+(sh-1)*1.28,hx=-(6.9+(sh-1)*1.3)-.3,pole=POLE.has(a.wp);
@@ -705,9 +737,9 @@ function applyPose(m,dt,t){
 }
 
 /* ================= game data ================= */
-const RK={deer:[3,4,3],wolf:[3,5,3],eagle:[2,5,4],lion:[4,3,5],bull:[5,2,5],shark:[3,4,3],rhino:[5,2,4],scorpion:[3,3,4],owl:[2,3,5],rabbit:[2,5,3],bat:[3,4,3],beetle:[4,3,4]};
+const RK={deer:[3,4,3],wolf:[3,5,3],eagle:[2,5,4],lion:[4,3,5],bull:[5,2,5],shark:[3,4,3],rhino:[5,2,4],scorpion:[3,3,4],owl:[2,3,5],rabbit:[2,5,3],bat:[3,4,3],beetle:[4,3,4],tiger:[3,4,4],bear:[5,2,5],fox:[2,5,3],croc:[5,2,4],cobra:[3,3,4],hornet:[2,5,3]};
 const RNAME={melee:'근접형',ranged:'원거리형',heavy:'중장갑형',mobile:'기동형'};
-const WNAME={glaive:'글레이브',swords:'쌍검 + 손톱',spear:'창',broadsword:'대검 + 손톱',axe:'거대 도끼',rifle:'라이플',hammer:'해머 + 방패',sniper:'저격총',bazooka:'어깨 바주카',scythe:'낫',lance:'랜스'};
+const WNAME={glaive:'글레이브',swords:'쌍검 + 손톱',spear:'창',broadsword:'대검 + 손톱',axe:'거대 도끼',rifle:'라이플',hammer:'해머 + 방패',sniper:'저격총',bazooka:'어깨 바주카',scythe:'낫',lance:'랜스',katana:'태도 + 손톱',none:'강철 손톱',pistols:'쌍권총',gatling:'개틀링'};
 const SK={melee:'돌진 베기',ranged:'3갈래 사격',heavy:'지면 충격파',mobile:'적 뒤로 순간이동'},UL={melee:'회전 베기',heavy:'회전 베기',ranged:'필살 빔',mobile:'필살 빔'};
 const DIFF=[{react:.6,guard:.12,dodge:.08,aggr:.5},{react:.34,guard:.35,dodge:.25,aggr:.7},{react:.18,guard:.6,dodge:.45,aggr:.9}];
 let mode=1,diff=1,pickI=0,autoP=false,screen='title';
@@ -817,6 +849,7 @@ function doInput(m,dt){
   const lh=m.lastHit,rushed=lh&&lh.act&&lh.act.type==='rush'&&lh.act.tg===m;
   if(p.dash&&m.gauge>=BURST&&!rushed&&m.hp>0){m.gauge-=BURST;breakaway(m,lh||m,true)}
   return}
+ if(p.atk){const d=m.target?dist(m,m.target):99;if(d<=55||m.ammo<=0||m.counter>0||(m.act&&m.act.type==='melee'))p.melee=1;else p.ranged=1;p.atk=0}
  if(p.dash){p.evade=1;p.dash=0}
  if(p.evade&&!m.evade&&(m.evCD||0)<=0&&m.en>=EVC&&m.oh<=0&&(!m.act||m.act.type==='shoot'||(m.act.type==='melee'&&!m.act.appr&&m.act.t>m.act.wind+.04))){startEvade(m);return}
  if(p.melee&&m.counter>0){m.evade=null;if(counterAtk(m))return}
@@ -1030,7 +1063,7 @@ function setPause(on){if(screen!=='fight'&&screen!=='pause')return;paused=on;scr
 
 /* ================= input ================= */
 const keys={};
-const KMAP={KeyJ:'melee',KeyK:'ranged',ShiftLeft:'dash',ShiftRight:'dash',Space:'jump',KeyE:'skill',KeyR:'ult',Tab:'target',KeyF:'cmd',KeyL:'evade',KeyC:'evade'};
+const KMAP={KeyJ:'atk',KeyK:'ranged',ShiftLeft:'dash',ShiftRight:'dash',Space:'jump',KeyE:'skill',KeyR:'ult',Tab:'target',KeyF:'cmd',KeyL:'evade',KeyC:'evade'};
 let shiftT=0,guardHold=false;
 addEventListener('keydown',e=>{
  if(e.target&&e.target.tagName==='INPUT')return;
@@ -1045,7 +1078,7 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{keys[e.code]=0});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0;if(screen==='fight'&&state!=='vs'&&!NET.on)setPause(true)});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
-cv.addEventListener('mousedown',e=>{if(!player||screen!=='fight'||touch)return;if(e.button===0)player.press.melee=1;if(e.button===2)player.press.ranged=1});
+cv.addEventListener('mousedown',e=>{if(!player||screen!=='fight'||touch)return;if(e.button===0)player.press.atk=1;if(e.button===2)player.press.ranged=1});
 let joy={id:null,x:0,y:0};const jo=$('joy'),kn=$('knob');
 jo.addEventListener('pointerdown',e=>{joy.id=e.pointerId;jo.setPointerCapture(e.pointerId);jmove(e)});
 jo.addEventListener('pointermove',e=>{if(e.pointerId===joy.id)jmove(e)});
@@ -1174,7 +1207,7 @@ $('dots').innerHTML=ANIMALS.map(()=>'<i></i>').join('');
 
 /* ---- select screen ---- */
 let selAng=0,selDrag=null;
-function selMove(d){pickI=(pickI+d+12)%12;selUpdate()}
+function selMove(d){pickI=(pickI+d+NA)%NA;selUpdate()}
 function selUpdate(){
  const a=ANIMALS[pickI],role=ROLE[a.id],rk=RK[a.id];
  $('iCode').textContent=a.code;$('iName').textContent=a.ko;$('iRole').textContent=RNAME[role]+' · '+(mode===2?'2 VS 2':'1 VS 1')+(NET.on?' · 온라인':'');
@@ -1249,8 +1282,8 @@ function drawArena(dt,t){
 }
 const selCam=new THREE.Vector3(),selLook=new THREE.Vector3();
 function drawHangar(dt,t){
- let target=pickI/12*Math.PI*2,d=target-selAng;d=((d+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;selAng+=d*Math.min(1,dt*5);
- const sx=Math.sin(selAng),sz=Math.cos(selAng),near=innerWidth<innerHeight?14:30;
+ let target=pickI/NA*Math.PI*2,d=target-selAng;d=((d+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;selAng+=d*Math.min(1,dt*5);
+ const sx=Math.sin(selAng),sz=Math.cos(selAng),near=LR-(innerWidth<innerHeight?86:70);
  selCam.set(sx*near+sz*8,30,sz*near-sx*8);selLook.set(sx*LR+sz*4,23,sz*LR-sx*4);
  cam.position.copy(selCam);cam.lookAt(selLook);
  spot.position.set(sx*(LR-20),110,sz*(LR-20));spot.target.position.set(sx*LR,10,sz*LR);
