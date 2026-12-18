@@ -4,6 +4,12 @@ const { WebSocketServer } = require('ws');
 const PAGE = path.join(__dirname, 'index.html');
 const server = http.createServer((req, res) => {
   if (req.url === '/healthz') { res.writeHead(200, { 'access-control-allow-origin': '*' }); return res.end('ok'); }
+  if (req.url.split('?')[0] === '/mechs.bin') {
+    return fs.readFile(path.join(__dirname, 'mechs.bin'), (err, buf) => {
+      if (err) { res.writeHead(404); return res.end('missing'); }
+      res.writeHead(200, { 'content-type': 'application/octet-stream', 'cache-control': 'public, max-age=3600' }); res.end(buf);
+    });
+  }
   fs.readFile(PAGE, (err, buf) => {
     if (err) { res.writeHead(500); return res.end('missing page'); }
     res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache' }); res.end(buf);
