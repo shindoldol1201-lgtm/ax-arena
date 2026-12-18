@@ -48,8 +48,9 @@ def add_shape(bm, s, cidx):
             for vv in tmp.verts:
                 if vv.co.y > 0: vv.co.x *= kx; vv.co.z *= kz
         off = min(.34, .2 * min(hx, hy, hz) * 2)
-        if off > .02:
-            bmesh.ops.bevel(tmp, geom=tmp.edges[:] + tmp.verts[:], offset=off, segments=2, profile=.5, affect='EDGES', clamp_overlap=True)
+        md = 2 * min(hx, hy, hz)
+        if off > .02 and md >= .2:
+            bmesh.ops.bevel(tmp, geom=tmp.edges[:] + tmp.verts[:], offset=off, segments=2 if md >= .45 else 1, profile=.5, affect='EDGES', clamp_overlap=True)
         bmesh.ops.translate(tmp, vec=s['p'], verts=tmp.verts)
     elif t == 1:
         bmesh.ops.create_uvsphere(tmp, u_segments=16, v_segments=10, radius=1.0)
