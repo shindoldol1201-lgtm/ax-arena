@@ -1,13 +1,16 @@
 // AX Arena — serves the game page and relays online-match messages between two players.
-const http = require('http'), fs = require('fs'), path = require('path');
+const http = require('http'), fs = require('fs'), path = require('path'), zlib = require('zlib');
+let MECHS_GZ = null;
 const { WebSocketServer } = require('ws');
 const PAGE = path.join(__dirname, 'index.html');
 const server = http.createServer((req, res) => {
   if (req.url === '/healthz') { res.writeHead(200, { 'access-control-allow-origin': '*' }); return res.end('ok'); }
-  if (req.url.split('?')[0] === '/mechs.bin') {
-    return fs.readFile(path.join(__dirname, 'mechs.bin'), (err, buf) => {
+  if (req.url.split('?')[0] === '/mechs.js') {
+    return fs.readFile(path.join(__dirname, 'mechs.js'), (err, buf) => {
       if (err) { res.writeHead(404); return res.end('missing'); }
-      res.writeHead(200, { 'content-type': 'application/octet-stream', 'cache-control': 'public, max-age=3600' }); res.end(buf);
+      const gz = /\bgzip\b/.test(req.headers['accept-encoding'] || '');
+      res.writeHead(200, { 'content-type': 'text/javascript; charset=utf-8', 'cache-control': 'public, max-age=3600', ...(gz ? { 'content-encoding': 'gzip' } : {}) });
+      res.end(gz ? (MECHS_GZ || (MECHS_GZ = zlib.gzipSync(buf))) : buf);
     });
   }
   fs.readFile(PAGE, (err, buf) => {

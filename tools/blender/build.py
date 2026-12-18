@@ -39,10 +39,14 @@ def add_shape(bm, s, cidx):
     """append one primitive into bm, return list of new faces"""
     tmp = bmesh.new()
     t = s['t']
-    if t == 0:
+    if t == 0 or t == 4:
         hx, hy, hz = s['h']
         bmesh.ops.create_cube(tmp, size=1.0)
         bmesh.ops.scale(tmp, vec=(hx * 2, hy * 2, hz * 2), verts=tmp.verts)
+        if t == 4:
+            kx, kz = s['k']
+            for vv in tmp.verts:
+                if vv.co.y > 0: vv.co.x *= kx; vv.co.z *= kz
         off = min(.34, .2 * min(hx, hy, hz) * 2)
         if off > .02:
             bmesh.ops.bevel(tmp, geom=tmp.edges[:] + tmp.verts[:], offset=off, segments=2, profile=.5, affect='EDGES', clamp_overlap=True)
