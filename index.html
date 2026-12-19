@@ -649,9 +649,16 @@ const beamsSky=[0,1,2].map(i=>{const g=new THREE.ConeGeometry(34,800,24,1,true);
  const piv=new THREE.Group();piv.position.set([-380,60,420][i],-40,[420,560,-460][i]);piv.add(m);arena.add(piv);return piv});
 
 /* ---- particles ---- */
-const PM=3000,pS=new THREE.InstancedMesh(box,new THREE.MeshStandardMaterial({roughness:.6}),PM),pG=new THREE.InstancedMesh(box,new THREE.MeshBasicMaterial(),PM);
-pS.setColorAt(0,new THREE.Color());pG.setColorAt(0,new THREE.Color());pS.castShadow=true;pS.frustumCulled=pG.frustumCulled=false;
-arena.add(pS,pG);
+/* smooth debris: bevelled armour shards that tumble, round sparks stretched along their flight, soft dust puffs */
+const G_SHARD=(()=>{const sh=new THREE.Shape([[-.5,-.34],[.44,-.42],[.56,.12],[.06,.5],[-.46,.26]].map(([x,y])=>new THREE.Vector2(x,y)));
+ const g=new THREE.ExtrudeGeometry(sh,{depth:.16,bevelEnabled:true,bevelThickness:.08,bevelSize:.07,bevelSegments:2,curveSegments:1});g.center();return g})();
+const G_SPARK=new THREE.IcosahedronGeometry(.5,1),G_PUFF=new THREE.IcosahedronGeometry(.5,2);
+const PM=3000,pS=new THREE.InstancedMesh(G_SHARD,new THREE.MeshStandardMaterial({roughness:.38,metalness:.25}),PM),pG=new THREE.InstancedMesh(G_SPARK,new THREE.MeshBasicMaterial(),PM),
+ pD=new THREE.InstancedMesh(G_PUFF,new THREE.MeshStandardMaterial({roughness:1,transparent:true,opacity:.5,depthWrite:false}),400);
+pS.setColorAt(0,new THREE.Color());pG.setColorAt(0,new THREE.Color());pD.setColorAt(0,new THREE.Color());pS.castShadow=true;pS.frustumCulled=pG.frustumCulled=pD.frustumCulled=false;
+arena.add(pS,pG,pD);
+const pQ=new THREE.Quaternion(),pQ2=new THREE.Quaternion(),pV=new THREE.Vector3(),pSc=new THREE.Vector3(),pP=new THREE.Vector3(),pZ=new THREE.Vector3(0,0,1);
+function orientVel(vx,vy,vz,s,k){const sp=Math.hypot(vx,vy,vz);if(sp>4){pV.set(vx/sp,vy/sp,vz/sp);pQ.setFromUnitVectors(pZ,pV);const st=Math.min(k,sp*.025);pSc.set(s*.62,s*.62,s*(1+st))}else{pQ.identity();pSc.set(s,s,s)}}
 let parts=[];
 const spawn=o=>{if(parts.length<PM*1.6)parts.push(Object.assign({vx:0,vy:0,vz:0,s:.6,grav:0,glow:true,col:YEL,life:.3},o,{max:o.life||.3}))};
 function burst(x,y,z,n,sp,col,life,s){rec(['b',x,y,z,n,sp,'#'+col.getHexString(),life,s||0]);for(let i=0;i<n;i++){const a=Math.random()*6.283,b=Math.random()*2-1,r=Math.sqrt(1-b*b);spawn({x,y,z,vx:Math.cos(a)*r*sp,vy:b*sp,vz:Math.sin(a)*r*sp,col,life:life*(.6+Math.random()*.6),s:s||.7})}}
@@ -871,7 +878,7 @@ function chip(t,hp,n){
   for(let tries=0;tries<40&&n>0;tries++){const i=Math.random()*P.sol.length|0,q=P.sol[i];if(!q||q.gone)continue;
    wp.set(q.x,q.y,q.z).applyMatrix4(mw);if(wp.distanceTo(hp)>9)continue;
    n--;
-   spawn({x:wp.x,y:wp.y,z:wp.z,vx:(Math.random()-.5)*40,vy:20+Math.random()*30,vz:(Math.random()-.5)*40,glow:false,col:q.col,grav:110,life:2.2,s:VS*.93})}});
+   spawn({x:wp.x,y:wp.y,z:wp.z,vx:(Math.random()-.5)*40,vy:20+Math.random()*30,vz:(Math.random()-.5)*40,glow:false,col:q.col,grav:110,life:2.2,s:.8+Math.random()*.9})}});
 }
 function koMech(t){rec(['ko',mechs.indexOf(t)]);NET.mute++;try{koMech0(t)}finally{NET.mute--}}
 function koMech0(t){
@@ -880,7 +887,7 @@ function koMech0(t){
   fxA('ring',{x:t.x,y,z:t.z,s0:5,s1:90,life:.55,col:WHITE,bill:1});for(const d of[0,.12,.26])fxA('ring',{x:t.x,y:.8,z:t.z,s0:6,s1:80+d*200,life:.7,col:d?YEL:WHITE,rx:-Math.PI/2,delay:d});
   burst(t.x,y,t.z,90,120,YEL,.7,1.5);burst(t.x,y,t.z,40,70,RED,.6,1.2)}
  partsWorld(t,(P,mw)=>P.sol.forEach((q,i)=>{if(i%7||q.gone)return;wp.set(q.x,q.y,q.z).applyMatrix4(mw);
-  spawn({x:wp.x,y:wp.y,z:wp.z,vx:(Math.random()-.5)*60,vy:10+Math.random()*50,vz:(Math.random()-.5)*60,glow:false,col:q.col,grav:110,life:2.6,s:VS*1.6})}));
+  spawn({x:wp.x,y:wp.y,z:wp.z,vx:(Math.random()-.5)*60,vy:10+Math.random()*50,vz:(Math.random()-.5)*60,glow:false,col:q.col,grav:110,life:2.6,s:1.3+Math.random()*1.4})}));
  burst(t.x,t.y+24,t.z,60,70,YEL,.6,1.2);t.rig.root.visible=false;t.ringM.visible=false;shake=1.6;
 }
 
@@ -1282,7 +1289,7 @@ function drawArena(dt,t){
   if(!m.ko&&dt>0){g.updateMatrixWorld(true);const J=m.rig.J;
    if(m.boostAmt>.3){for(const [jn,lx,ly,lz,sz] of [['torso',3,9,-6.8,1.6],['torso',-3,9,-6.8,1.6],['shL',0,-14,-1.5,1.1],['shR',0,-14,-1.5,1.1]]){fxV.set(lx,ly,lz);J[jn].localToWorld(fxV);
      spawn({x:fxV.x,y:fxV.y,z:fxV.z,vx:-m.vx*.5+(Math.random()-.5)*12,vy:-6+(Math.random()-.5)*10,vz:-m.vz*.5+(Math.random()-.5)*12,col:Math.random()<.5?WHITE:YEL,life:.22,s:sz})}
-    if(Math.random()<.5)spawn({x:m.x+(Math.random()-.5)*8,y:.6,z:m.z+(Math.random()-.5)*8,vx:-m.vx*.3,vy:2,vz:-m.vz*.3,col:WHITE,life:.3,s:.8,glow:false})}
+    if(Math.random()<.5)spawn({x:m.x+(Math.random()-.5)*8,y:.6,z:m.z+(Math.random()-.5)*8,vx:-m.vx*.3,vy:2,vz:-m.vz*.3,col:WHITE,life:.3,s:1.1,glow:false,puff:true})}
    const a=m.act;if(a&&!a.appr&&(a.type==='melee'||a.type==='spin'||a.type==='lunge'||a.type==='quake'||a.type==='rush')&&a.t>a.wind*.5){
     const L=(a.type==='melee'&&a.step===1)||(a.type==='rush'&&a.t<1.18&&Math.floor(a.t/.12)%2===0),arm=L?J.faL:J.faR,tp=L?m.rig.tipL:m.rig.tipR,col=foeT(m.team)?TRAILR:TRAILY;
     for(const k of[.45,.7,1]){fxV.copy(tp).multiplyScalar(k);arm.localToWorld(fxV);spawn({x:fxV.x,y:fxV.y,z:fxV.z,col,life:.3,s:1.5*k+.4})}}}
@@ -1290,13 +1297,17 @@ function drawArena(dt,t){
   if(m.flash>.2&&dt>0){g.position.x+=(Math.random()-.5)*m.flash*2.6;g.position.z+=(Math.random()-.5)*m.flash*2.6}
   m.ringM.position.set(m.x,.4,m.z);m.ringM.material.opacity=m.guard?1:.6;m.ringM.scale.setScalar(m.guard?1.25:1)}
  beamsSky.forEach((b,i)=>{b.rotation.set(.35*Math.sin(t*.3+i*2),0,.35*Math.cos(t*.23+i))});
- let si=0,gi=0;parts=parts.filter(p=>(p.life-=dt)>0);
+ let si=0,gi=0,di=0;parts=parts.filter(p=>(p.life-=dt)>0);
  for(const p of parts){p.vy-=p.grav*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;if(p.y<p.s/2){p.y=p.s/2;p.vy*=-.3;p.vx*=.6;p.vz*=.6}
-  const s=p.glow?p.s*Math.min(1,p.life/p.max*1.5):p.s*Math.min(1,p.life*2);mtx.makeScale(s,s,s);mtx.setPosition(p.x,p.y,p.z);
-  if(p.glow&&gi<PM){pG.setMatrixAt(gi,mtx);pG.setColorAt(gi++,p.col)}else if(!p.glow&&si<PM){pS.setMatrixAt(si,mtx);pS.setColorAt(si++,p.col)}}
- for(const p of proj){if(gi>=PM)break;const s=p.big?2.4:1.5;mtx.makeScale(s,s,s*2.2);mtx.setPosition(p.x,p.y,p.z);pG.setMatrixAt(gi,mtx);pG.setColorAt(gi++,foeT(p.o.team)?RED:YEL)}
+  const s=p.glow?p.s*Math.min(1,p.life/p.max*1.5):p.s*Math.min(1,p.life*2);pP.set(p.x,p.y,p.z);
+  if(p.glow){if(gi>=PM)continue;orientVel(p.vx,p.vy,p.vz,s,2.6);mtx.compose(pP,pQ,pSc);pG.setMatrixAt(gi,mtx);pG.setColorAt(gi++,p.col)}
+  else if(p.puff){if(di>=400)continue;const u=1-p.life/p.max,ps=s*(1+u*2.2);pSc.set(ps,ps*.8,ps);pQ.identity();mtx.compose(pP,pQ,pSc);pD.setMatrixAt(di,mtx);pD.setColorAt(di++,p.col)}
+  else{if(si>=PM)continue;if(!p.q){p.q=new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.random()*6.3,Math.random()*6.3,Math.random()*6.3));p.ax=new THREE.Vector3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize();p.w=5+Math.random()*12}
+   const rest=p.y<=p.s/2+.01&&Math.abs(p.vy)<3;if(rest)p.w*=Math.max(0,1-dt*6);pQ2.setFromAxisAngle(p.ax,p.w*dt);p.q.multiply(pQ2);
+   pSc.set(s,s,s);mtx.compose(pP,p.q,pSc);pS.setMatrixAt(si,mtx);pS.setColorAt(si++,p.col)}}
+ for(const p of proj){if(gi>=PM)break;const s=p.big?2.4:1.5;pP.set(p.x,p.y,p.z);if(p.vx!==undefined){orientVel(p.vx,0,p.vz,s*1.3,2.4)}else{pQ.identity();pSc.set(s,s,s*2.2)}mtx.compose(pP,pQ,pSc);pG.setMatrixAt(gi,mtx);pG.setColorAt(gi++,foeT(p.o.team)?RED:YEL)}
  if(player&&player.target&&!player.target.ko&&state==='fight'){const tg=player.target;for(let k=0;k<3&&gi<PM;k++){const s=2.2-k*.6;mtx.makeScale(s,s*.6,s);mtx.setPosition(tg.x,tg.y+52-k*1.3+Math.sin(t*5)*.8,tg.z);pG.setMatrixAt(gi,mtx);pG.setColorAt(gi++,YEL)}}
- pS.count=si;pG.count=gi;for(const m of[pS,pG]){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}
+ pS.count=si;pG.count=gi;pD.count=di;for(const m of[pS,pG,pD]){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}
  if(player){const fpOk=state!=='vs'&&!player.ko&&screen!=='res',hA=view===2&&fpOk,hT=view===3&&fpOk;for(const k in player.rig.P)player.rig.P[k].grp.visible=!(hA||(hT&&!k.startsWith('fa')))}
  const fpv=(view===2||view===3)&&player&&!player.ko&&state!=='vs'&&state!=='menu';
  // camera
